@@ -11,7 +11,14 @@ url: https://docs.kalshi.com/margin-ws/websockets/market-ticker
 price, top-of-book size, volume, open-interest, and optional reference/mark prices.
 
 Messages are coalesced to at most one per market per second (latest value wins
-within the window).
+within the window). Funding rate and `settlement_mark_price` refreshes do not send a
+message on their own; the market's next message carries them.
+
+Set `send_initial_snapshot` on `subscribe`, or on `update_subscription` with `add_markets`,
+to get the current values, when available, of each market in that command's `market_ticker`
+or `market_tickers`. A subscription that names no markets covers every market but gets no
+initial snapshot. Seed it from `GET /margin/markets`, which has every ticker value except
+`funding_rate` and `last_trade_size_fp`.
 
 Requirements:
 - no additional channel-level auth beyond the authenticated WebSocket connection
@@ -36,7 +43,25 @@ description: >
 
   Messages are coalesced to at most one per market per second (latest value wins
 
-  within the window).
+  within the window). Funding rate and `settlement_mark_price` refreshes do not
+  send a
+
+  message on their own; the market's next message carries them.
+
+
+  Set `send_initial_snapshot` on `subscribe`, or on `update_subscription` with
+  `add_markets`,
+
+  to get the current values, when available, of each market in that command's
+  `market_ticker`
+
+  or `market_tickers`. A subscription that names no markets covers every market
+  but gets no
+
+  initial snapshot. Seed it from `GET /margin/markets`, which has every ticker
+  value except
+
+  `funding_rate` and `last_trade_size_fp`.
 
 
   Requirements:
@@ -147,10 +172,9 @@ operations:
                   - name: reference_price
                     type: object
                     description: >-
-                      Underlying reference index value scaled to one contract,
-                      when available (CF Benchmarks for crypto perps; Pyth for
-                      metals, commodities, and other Pyth-indexed perps). ts_ms
-                      is the index source timestamp.
+                      Underlying reference price scaled to one contract, from
+                      the market's underlying price source, when available.
+                      ts_ms is the source timestamp.
                     required: false
                     properties:
                       - name: price
@@ -163,6 +187,16 @@ operations:
                         required: true
                   - name: settlement_mark_price
                     type: object
+                    description: >
+                      Running estimate of the settlement mark price, refreshed
+                      every few seconds.
+
+                      The mark applied at each 12:00 PM and 4:00 PM ET
+                      settlement is computed separately at that time and can
+                      differ from this estimate.
+
+                      Clearing members can read the applied marks from [`GET
+                      /margin/settlement_prices`](/api-reference/get-settlement-prices).
                     required: false
                     properties:
                       - name: price
@@ -175,6 +209,9 @@ operations:
                         required: true
                   - name: liquidation_mark_price
                     type: object
+                    description: >-
+                      Last published mark price used for margin and liquidation.
+                      ts_ms is when it was published.
                     required: false
                     properties:
                       - name: price
@@ -325,10 +362,9 @@ operations:
                   x-parser-schema-id: <anonymous-schema-87>
                 reference_price:
                   description: >-
-                    Underlying reference index value scaled to one contract,
-                    when available (CF Benchmarks for crypto perps; Pyth for
-                    metals, commodities, and other Pyth-indexed perps). ts_ms is
-                    the index source timestamp.
+                    Underlying reference price scaled to one contract, from the
+                    market's underlying price source, when available. ts_ms is
+                    the source timestamp.
                   allOf:
                     - &ref_0
                       type: object
@@ -351,8 +387,27 @@ operations:
                           x-parser-schema-id: <anonymous-schema-90>
                       x-parser-schema-id: tickerPrice
                   x-parser-schema-id: <anonymous-schema-88>
-                settlement_mark_price: *ref_0
-                liquidation_mark_price: *ref_0
+                settlement_mark_price:
+                  description: >
+                    Running estimate of the settlement mark price, refreshed
+                    every few seconds.
+
+                    The mark applied at each 12:00 PM and 4:00 PM ET settlement
+                    is computed separately at that time and can differ from this
+                    estimate.
+
+                    Clearing members can read the applied marks from [`GET
+                    /margin/settlement_prices`](/api-reference/get-settlement-prices).
+                  allOf:
+                    - *ref_0
+                  x-parser-schema-id: <anonymous-schema-91>
+                liquidation_mark_price:
+                  description: >-
+                    Last published mark price used for margin and liquidation.
+                    ts_ms is when it was published.
+                  allOf:
+                    - *ref_0
+                  x-parser-schema-id: <anonymous-schema-92>
                 funding_rate:
                   type: object
                   required:
@@ -365,25 +420,25 @@ operations:
                       format: double
                       description: Funding rate as a decimal value.
                       x-rust-type: f64
-                      x-parser-schema-id: <anonymous-schema-91>
+                      x-parser-schema-id: <anonymous-schema-93>
                     next_funding_time_ms:
                       type: integer
                       format: int64
                       description: >-
                         Unix timestamp in milliseconds for the next funding
                         time.
-                      x-parser-schema-id: <anonymous-schema-92>
+                      x-parser-schema-id: <anonymous-schema-94>
                     ts_ms:
                       type: integer
                       format: int64
                       description: Unix timestamp in milliseconds for the funding snapshot.
-                      x-parser-schema-id: <anonymous-schema-93>
+                      x-parser-schema-id: <anonymous-schema-95>
                   x-parser-schema-id: fundingRate
                 ts_ms:
                   type: integer
                   format: int64
                   description: Unix timestamp in milliseconds.
-                  x-parser-schema-id: <anonymous-schema-94>
+                  x-parser-schema-id: <anonymous-schema-96>
               x-parser-schema-id: <anonymous-schema-75>
             sending_ts_ms:
               type: integer

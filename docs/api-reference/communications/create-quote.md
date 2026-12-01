@@ -90,6 +90,8 @@ paths:
           $ref: '#/components/responses/BadRequestError'
         '401':
           $ref: '#/components/responses/UnauthorizedError'
+        '409':
+          $ref: '#/components/responses/CreateQuoteConflict'
         '500':
           $ref: '#/components/responses/InternalServerError'
       security:
@@ -132,6 +134,15 @@ components:
           description: >-
             Optional subaccount number to place the quote under (0 for primary,
             1-63 for subaccounts)
+        allowed_leg_misses:
+          type: integer
+          minimum: 0
+          description: >-
+            The `allowed_leg_misses` of the RFQ, as you priced it. Required when
+            that value is above `0`: a quote on a combo that allows leg misses
+            is rejected with `allowed_leg_misses_required` unless it states the
+            same value, and with `allowed_leg_misses_mismatch` if it states
+            another. Optional otherwise; `0` and omitting it mean the same.
     CreateQuoteResponse:
       type: object
       required:
@@ -171,6 +182,22 @@ components:
             $ref: '#/components/schemas/ErrorResponse'
     UnauthorizedError:
       description: Unauthorized - authentication required
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    CreateQuoteConflict:
+      description: >-
+        The quote conflicts with the RFQ state or quoting is restricted for the
+        maker.
+      headers:
+        X-Retry-After:
+          description: >-
+            For a temporary quote_timed_out restriction, the remaining delay
+            before retrying, rounded up to whole seconds.
+          schema:
+            type: integer
+            minimum: 0
       content:
         application/json:
           schema:

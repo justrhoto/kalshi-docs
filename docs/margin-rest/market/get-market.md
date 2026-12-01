@@ -120,6 +120,12 @@ components:
           type: string
         title:
           type: string
+        expiration_ts:
+          type: string
+          format: date-time
+          description: >-
+            Scheduled expiration time in RFC 3339 format. Omitted for markets
+            without an expiration.
         market_version:
           type: integer
           format: int32
@@ -213,6 +219,16 @@ components:
         volume_24h:
           $ref: '#/components/schemas/FixedPointCount'
           description: One sided trade volume in the last 24 hours.
+        taker_long_volume_24h:
+          $ref: '#/components/schemas/FixedPointCount'
+          description: >-
+            Number of contracts traded in the last 24 hours where the taker was
+            the buyer.
+        taker_short_volume_24h:
+          $ref: '#/components/schemas/FixedPointCount'
+          description: >-
+            Number of contracts traded in the last 24 hours where the taker was
+            the seller.
         volume_24h_notional_value_dollars:
           $ref: '#/components/schemas/FixedPointDollars'
           description: >-
@@ -243,7 +259,12 @@ components:
             market stats are unavailable.
         settlement_mark_price:
           $ref: '#/components/schemas/TickerPrice'
-          description: Mark price used for settlement and funding.
+          description: >
+            Running estimate of the settlement mark price, refreshed every few
+            seconds. The mark applied at each 12:00 PM and 4:00 PM ET settlement
+            is computed separately at that time and can differ from this
+            estimate. Clearing members can read the applied marks from [`GET
+            /margin/settlement_prices`](/api-reference/get-settlement-prices).
         liquidation_mark_price:
           $ref: '#/components/schemas/TickerPrice'
           description: Mark price used for liquidation.

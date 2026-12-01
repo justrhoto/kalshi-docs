@@ -12,12 +12,12 @@ url: https://docs.kalshi.com/getting_started/exchange_sharding
 ## Overview
 
 Kalshi splits trading across multiple matching engines to scale capacity.
-Exchange instances correspond to specific categories (e.g. "crypto" or "combos").
+Each exchange shard serves specific categories (e.g. "crypto" or "combos").
 Kalshi plans to add shards incrementally to maintain a healthy balance of traffic.
 
 ## Balance Management
 
-Kalshi's collateralization checks run within the matching engine. Programmatic traders normally need to fund the relevant exchange shard before placing an order. FCM members can instead enable [automatic collateral transfers on eligible FIX sessions](https://docs.kalshi.com/fix/authentication.md#optional-fields).
+Kalshi's collateralization checks run within the matching engine. Programmatic traders normally need to fund the relevant exchange shard before placing an order. FCM members can instead enable [automatic collateral transfers on eligible FIX sessions](https://docs.kalshi.com/fix/authentication.md#optional-fields). [Balances and Transfers](https://docs.kalshi.com/getting_started/balances.md) shows how shards fit with subaccounts and with the separate Predictions and Perps accounts.
 
 **Funding Overview**
 
@@ -34,9 +34,9 @@ Market makers can disable this feature on the
 
 **Subaccounts Overview**
 
-* To fund a subaccount on a new exchange instance, first transfer user-level funds to the desired exchange instance.
-* Next, use [Create Subaccount](https://docs.kalshi.com/api-reference/portfolio/create-subaccount.md) with the `exchange_index` parameter to provision the subaccount on the new instance.
-* Then, use [Transfer Between Subaccounts](https://docs.kalshi.com/api-reference/portfolio/transfer-between-subaccounts.md) with the `exchange_index` parameter to transfer funds from the primary account to the subaccount on that instance.
+* To fund a subaccount on a new exchange shard, first transfer user-level funds to the desired exchange shard.
+* Next, use [Create Subaccount](https://docs.kalshi.com/api-reference/portfolio/create-subaccount.md) with the `exchange_index` parameter to provision the subaccount on the new shard.
+* Then, use [Transfer Between Subaccounts](https://docs.kalshi.com/api-reference/portfolio/transfer-between-subaccounts.md) with the `exchange_index` parameter to transfer funds from the primary account to the subaccount on that shard.
 * [Get All Subaccount Balances](https://docs.kalshi.com/api-reference/portfolio/get-all-subaccount-balances.md) provides a breakdown of subaccount balances for each `(exchange_index, subaccount)` pair.
 
 **Auto-Rebalancing**
@@ -94,14 +94,14 @@ The following assignments determine the shard where new events are created. Shar
 
 ## FAQ
 
-* All child markets of an event will live on the same exchange instance.
-* There is currently no plan to migrate any live market to a new exchange instance.
+* All child markets of an event will live on the same exchange shard.
+* There is currently no plan to migrate any live market to a new exchange shard.
 * Single REST order writes that explicitly target a nonzero shard are rate-limited against that shard's Write budget. Auto-routed single REST order writes are billed to the unscoped Write bucket and every nonzero shard's Write bucket. REST batch writes and explicit shard 0 writes use only the unscoped Write budget. See [Rate Limits and Tiers](https://docs.kalshi.com/getting_started/rate_limits.md#sharded-exchanges-have-per-shard-write-budgets).
 * Providing `ExDestination` / `exchange_index` is unnecessary for all RFQ operations, including FIX [`QuoteRequest` (`35=R`), `Quote` (`35=S`), and `AcceptQuote` (`35=UA`)](https://docs.kalshi.com/fix/rfq-messages), which are routed internally by Kalshi.
 * When trading via FIX, both `MassCancelRequest` and `CancelOrdersOnDisconnect` will target all exchange shards for the FIX session.
 * Automatic routing will incur an additional latency cost.
-* Subaccount balances are local to a specific exchange instance.
-* Order groups do not function across exchange instances. An order that names a group created on a different `exchange_index` than its market is rejected with code `order_group_not_found`.
+* Subaccount balances are local to a specific exchange shard.
+* Order groups do not function across exchange shards. An order that names a group created on a different `exchange_index` than its market is rejected with code `order_group_not_found`.
 * `client_order_id` uniqueness and the open order limit apply per exchange shard. See [Order Errors](https://docs.kalshi.com/getting_started/order_errors.md).
 * [`KXMVECROSSCATEGORY-SHARD1-R`](https://demo-api.kalshi.co/trade-api/v2/multivariate_event_collections/KXMVECROSSCATEGORY-SHARD1-R) is live in demo for testing.
 
