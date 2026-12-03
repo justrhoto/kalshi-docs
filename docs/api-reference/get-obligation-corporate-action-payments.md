@@ -7,7 +7,7 @@ url: https://docs.kalshi.com/api-reference/get-obligation-corporate-action-payme
 
 # Get Obligation Corporate Action Payments
 
-> Pages the cash and split corporate-action payments settled by one obligation owned by the authenticated clearing member. The inline corporate_action_payments array is capped at 1000 rows; corporate_action_payments_truncated indicates when to use this endpoint for the complete set. These rows explain amounts already included in settlement PnL and must not be added to the obligation total again.
+> Pages the cash and split corporate-action payments settled by one obligation owned by the authenticated clearing member. For a withholding obligation, only payments with tax withheld are returned. The inline corporate_action_payments array is capped at 1000 rows; corporate_action_payments_truncated indicates when to use this endpoint for the complete set. Settlement PnL includes the gross payments. The separate InstitutionalWithholding obligation collects the tax on those payments.
 
 
 
@@ -59,11 +59,13 @@ paths:
       summary: Get Obligation Corporate Action Payments
       description: >-
         Pages the cash and split corporate-action payments settled by one
-        obligation owned by the authenticated clearing member. The inline
+        obligation owned by the authenticated clearing member. For a withholding
+        obligation, only payments with tax withheld are returned. The inline
         corporate_action_payments array is capped at 1000 rows;
         corporate_action_payments_truncated indicates when to use this endpoint
-        for the complete set. These rows explain amounts already included in
-        settlement PnL and must not be added to the obligation total again.
+        for the complete set. Settlement PnL includes the gross payments. The
+        separate InstitutionalWithholding obligation collects the tax on those
+        payments.
       operationId: GetObligationCorporateActionPayments
       parameters:
         - name: obligation_id
@@ -140,6 +142,9 @@ components:
         - payment_time
         - settlement_execution_time
         - created_ts
+        - withholding_fp
+        - withholding_rate_bps
+        - withholding_reason
       properties:
         id:
           type: string
@@ -170,13 +175,14 @@ components:
           type: integer
           format: int64
           description: >-
-            Signed cash amount; positive when received and negative when paid.
-            For splits this is cash in lieu and excludes position revaluation.
+            Signed gross cash amount before withholding, positive when received
+            and negative when paid. For splits this is cash in lieu and excludes
+            position revaluation.
         payment_amount_fp:
           type: string
           description: >-
-            payment_amount_centicents as a fixed-point dollar string with 6
-            decimal places.
+            Gross cash amount before withholding as a fixed-point dollar string
+            with 6 decimal places.
         payment_time:
           type: string
           format: date-time
@@ -202,6 +208,18 @@ components:
           type: string
           format: date-time
           description: Time the payment row was created.
+        withholding_fp:
+          type: string
+          description: >-
+            Tax withheld from this payment as a fixed-point dollar string with 6
+            decimal places.
+        withholding_rate_bps:
+          type: integer
+          format: int32
+          description: Tax rate applied at issuance in basis points.
+        withholding_reason:
+          type: string
+          description: Reason for tax withheld when the payment was issued.
     Error:
       type: object
       required:

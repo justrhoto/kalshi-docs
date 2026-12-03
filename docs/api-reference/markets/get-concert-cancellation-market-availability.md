@@ -7,7 +7,7 @@ url: https://docs.kalshi.com/api-reference/markets/get-concert-cancellation-mark
 
 # Get Concert Cancellation Market Availability
 
-> Returns which on-request concert markets are offered: whether they
+> Returns which concert cover markets are offered: whether they
 are listed, the covers offered, how far ahead a show may be
 scheduled, and the metros whose concerts
 `GET /concert_cancellation_markets/concerts` lists. A cover missing
@@ -28,7 +28,7 @@ same dates would return.
 openapi: 3.0.0
 info:
   title: Kalshi Trade API Manual Endpoints
-  version: 3.38.0
+  version: 3.39.0
   description: >-
     Manually defined OpenAPI spec for endpoints being migrated to spec-first
     approach
@@ -80,7 +80,7 @@ paths:
         - markets
       summary: Get Concert Cancellation Market Availability
       description: |
-        Returns which on-request concert markets are offered: whether they
+        Returns which concert cover markets are offered: whether they
         are listed, the covers offered, how far ahead a show may be
         scheduled, and the metros whose concerts
         `GET /concert_cancellation_markets/concerts` lists. A cover missing

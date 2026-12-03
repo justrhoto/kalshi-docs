@@ -17,7 +17,7 @@ url: https://docs.kalshi.com/api-reference/portfolio/get-total-resting-order-val
 openapi: 3.0.0
 info:
   title: Kalshi Trade API Manual Endpoints
-  version: 3.38.0
+  version: 3.39.0
   description: >-
     Manually defined OpenAPI spec for endpoints being migrated to spec-first
     approach
@@ -96,7 +96,13 @@ components:
       properties:
         total_resting_order_value:
           type: integer
-          description: Total value of resting orders in cents
+          deprecated: true
+          description: >-
+            DEPRECATED: Total value of resting orders in cents, rounded down to
+            a whole cent. Use `total_resting_order_value_dollars` instead.
+        total_resting_order_value_dollars:
+          $ref: '#/components/schemas/FixedPointDollars'
+          description: Total value of resting orders as a fixed-point dollar string.
         resting_order_value_breakdown:
           type: array
           items:
@@ -104,6 +110,14 @@ components:
           description: >-
             Total value of resting orders broken down by exchange index, with
             each balance expressed as a fixed-point dollar string.
+    FixedPointDollars:
+      type: string
+      description: >-
+        Fixed-point US dollar string. Most request fields accept 2-4 decimal
+        places (e.g., "0.56", "0.5600"); responses emit up to 6. Valid quote
+        intervals for a given market are constrained by that market's price
+        level structure.
+      example: '0.5600'
     IndexedBalance:
       type: object
       required:
@@ -130,14 +144,6 @@ components:
       type: integer
       description: Identifier for an exchange shard.
       example: 0
-    FixedPointDollars:
-      type: string
-      description: >-
-        Fixed-point US dollar string. Most request fields accept 2-4 decimal
-        places (e.g., "0.56", "0.5600"); responses emit up to 6. Valid quote
-        intervals for a given market are constrained by that market's price
-        level structure.
-      example: '0.5600'
   responses:
     UnauthorizedError:
       description: Unauthorized - authentication required
