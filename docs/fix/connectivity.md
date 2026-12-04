@@ -11,6 +11,8 @@ url: https://docs.kalshi.com/fix/connectivity
 
 ## Endpoints
 
+The endpoint tables below list classic FIX ports. For SBE, request the dedicated binary port for each product and session type. A client sends and receives SBE on the same TLS socket. Market data and nonpersistent order entry use separate sockets. [Binary FIX connections and ports](https://docs.kalshi.com/fix/binary-data.md#connections-and-ports)
+
 > [tab] Production
 >
 > **Order Entry Host:** `mm.fix.elections.kalshi.com`
