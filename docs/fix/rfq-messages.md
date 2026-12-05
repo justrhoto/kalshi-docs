@@ -303,7 +303,7 @@ A QuoteStatusReport is sent by the exchange:
 
 ## QuoteCancel (35=Z)
 
-Market maker cancels an active quote.
+Market maker cancels an active quote. Each cancel costs 1 Write token when the message includes RfqId (tag 21023) and 2 Write tokens when it omits the tag.
 
 | Tag | Name | Type | Required | Description |
 | - | - | - | - | - |

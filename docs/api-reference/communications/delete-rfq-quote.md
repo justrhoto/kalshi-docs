@@ -11,7 +11,7 @@ url: https://docs.kalshi.com/api-reference/communications/delete-rfq-quote
 
 > [!NOTE]
 >
-> **Rate limit:** 2 tokens per request. See `GET /trade-api/v2/account/endpoint_costs` for current non-default endpoint costs.
+> **Rate limit:** 1 token per request. See `GET /trade-api/v2/account/endpoint_costs` for current non-default endpoint costs.
 
 
 ## OpenAPI
