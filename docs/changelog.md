@@ -21,6 +21,14 @@ the `FIX` tag.
 
 **December 10, 2026**
 
+Subscribers to `market_lifecycle_v2` receive `event_finalized` once every market in an
+event has settled, after the `settled` message for the last one. The message includes the
+`event_ticker` and `finalized_ts` in Unix seconds. Multivariate (`KXMVE`) and cover
+(`KXRFQ`) events are not included. See the
+[market lifecycle channel](https://docs.kalshi.com/websockets/market-and-event-lifecycle.md).
+
+**December 10, 2026**
+
 **Quote burst:** if you would otherwise receive a quote timeout, your target confirmation threshold drops
 for three minutes. This can happen at most once per hour.
 

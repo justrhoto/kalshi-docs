@@ -13,6 +13,7 @@ url: https://docs.kalshi.com/websockets/market-and-event-lifecycle
 - No additional channel-level authentication beyond the authenticated WebSocket connection
 - Receives lifecycle notifications for all markets and events except multivariate ones (tickers starting with `KXMVE`, sent on `multivariate_market_lifecycle`) and cover markets (tickers starting with `KXRFQ`, sent on `cover_market_lifecycle`); `market_ticker` filters are not supported
 - Event creation notifications
+- Event finalization notifications, sent once every market in an event has settled
 
 **Use case:** Tracking market lifecycle including creation, de(activation), close date changes, determination, settlement, price level structure changes, and metadata updates
 
@@ -42,6 +43,9 @@ description: >
 
   - Event creation notifications
 
+  - Event finalization notifications, sent once every market in an event has
+  settled
+
 
   **Use case:** Tracking market lifecycle including creation, de(activation),
   close date changes, determination, settlement, price level structure changes,
@@ -62,7 +66,7 @@ operations:
     description: Receive market lifecycle updates (open, close, determination, etc.)
     type: send
     messages:
-      - &ref_12
+      - &ref_13
         id: marketLifecycleV2
         contentType: application/json
         payload:
@@ -582,7 +586,7 @@ operations:
         extensions:
           - id: x-parser-unique-object-id
             value: marketLifecycleV2
-      - &ref_13
+      - &ref_14
         id: marketMetadataUpdated
         contentType: application/json
         payload:
@@ -752,7 +756,7 @@ operations:
     description: Receive event creation notifications
     type: send
     messages:
-      - &ref_14
+      - &ref_15
         id: eventLifecycle
         contentType: application/json
         payload:
@@ -935,7 +939,7 @@ operations:
     description: Receive updates to the metadata of an existing milestone
     type: send
     messages:
-      - &ref_15
+      - &ref_16
         id: milestoneUpdated
         contentType: application/json
         payload:
@@ -1073,7 +1077,7 @@ operations:
     description: Receive notifications when an event-level fee override is set or cleared
     type: send
     messages:
-      - &ref_16
+      - &ref_17
         id: eventFeeUpdate
         contentType: application/json
         payload:
@@ -1203,19 +1207,128 @@ operations:
             value: eventFeeUpdate
     bindings: []
     extensions: *ref_5
+  - &ref_12
+    id: receiveEventFinalized
+    title: Event Finalized
+    description: Receive a notification when every market in an event has settled
+    type: send
+    messages:
+      - &ref_18
+        id: eventFinalized
+        contentType: application/json
+        payload:
+          - name: Event Finalized
+            description: Emitted once every market in an event has settled
+            type: object
+            properties:
+              - name: type
+                type: string
+                description: event_finalized
+                required: true
+              - name: sid
+                type: integer
+                description: >-
+                  Server-generated subscription identifier (sid) used to
+                  identify the channel
+                required: true
+              - name: seq
+                type: integer
+                description: >-
+                  Sequential number that should be checked if you want to
+                  guarantee you received all the messages. Used for
+                  snapshot/delta consistency
+                required: true
+              - name: msg
+                type: object
+                required: true
+                properties:
+                  - name: event_ticker
+                    type: string
+                    description: Unique identifier for the event
+                    required: true
+                  - name: finalized_ts
+                    type: integer
+                    description: >-
+                      Unix timestamp for when the event's last market settled
+                      (in seconds). Equal to the `settled_ts` of that market's
+                      `settled` message
+                    required: true
+              - name: sending_ts_ms
+                type: integer
+                description: >-
+                  Unix timestamp in milliseconds when Kalshi queued this message
+                  at the network layer.
+                required: false
+        headers: []
+        jsonPayloadSchema:
+          type: object
+          required:
+            - type
+            - sid
+            - seq
+            - msg
+          properties:
+            type:
+              type: string
+              const: event_finalized
+              x-parser-schema-id: <anonymous-schema-209>
+            sid: *ref_1
+            seq: *ref_2
+            msg:
+              type: object
+              required:
+                - event_ticker
+                - finalized_ts
+              properties:
+                event_ticker:
+                  type: string
+                  description: Unique identifier for the event
+                  x-parser-schema-id: <anonymous-schema-211>
+                finalized_ts:
+                  type: integer
+                  description: >-
+                    Unix timestamp for when the event's last market settled (in
+                    seconds). Equal to the `settled_ts` of that market's
+                    `settled` message
+                  format: int64
+                  x-parser-schema-id: <anonymous-schema-212>
+              x-parser-schema-id: <anonymous-schema-210>
+            sending_ts_ms: *ref_4
+          x-parser-schema-id: eventFinalizedPayload
+        title: Event Finalized
+        description: Emitted once every market in an event has settled
+        example: |-
+          {
+            "type": "event_finalized",
+            "sending_ts_ms": 1669149841234,
+            "sid": 5,
+            "seq": 11,
+            "msg": {
+              "event_ticker": "KXBTCD-26MAY2018",
+              "finalized_ts": 1669149841
+            }
+          }
+        bindings: []
+        extensions:
+          - id: x-parser-unique-object-id
+            value: eventFinalized
+    bindings: []
+    extensions: *ref_5
 sendOperations: []
 receiveOperations:
   - *ref_8
   - *ref_9
   - *ref_10
   - *ref_11
+  - *ref_12
 sendMessages: []
 receiveMessages:
-  - *ref_12
   - *ref_13
   - *ref_14
   - *ref_15
   - *ref_16
+  - *ref_17
+  - *ref_18
 extensions:
   - id: x-parser-unique-object-id
     value: market_lifecycle_v2
