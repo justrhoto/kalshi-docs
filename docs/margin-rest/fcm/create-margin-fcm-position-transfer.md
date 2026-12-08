@@ -26,7 +26,8 @@ Position transfers are also switched on per exchange; while they are off, reques
   margin runs from `price` to the next settlement mark. To make a customer whole, use the
   price of the fill being reversed.
 - `side` and `count` describe the position being moved: `long` moves a long of `count`
-  contracts, `short` moves a short. `count` must be a whole number of contracts. The source's
+  contracts, `short` moves a short. Markets with `fractional_trading_enabled` set to true accept transfers
+  in increments of 0.01 contracts. Other markets require whole contracts. The source's
   current position is not checked; moving more than it holds, or the other side, flips or
   grows its position.
 - `client_transfer_id` makes the request idempotent per source subtrader: once a transfer
@@ -140,7 +141,8 @@ paths:
           price of the fill being reversed.
         - `side` and `count` describe the position being moved: `long` moves a
         long of `count`
-          contracts, `short` moves a short. `count` must be a whole number of contracts. The source's
+          contracts, `short` moves a short. Markets with `fractional_trading_enabled` set to true accept transfers
+          in increments of 0.01 contracts. Other markets require whole contracts. The source's
           current position is not checked; moving more than it holds, or the other side, flips or
           grows its position.
         - `client_transfer_id` makes the request idempotent per source
@@ -285,8 +287,8 @@ components:
           allOf:
             - $ref: '#/components/schemas/FixedPointCount'
           description: >-
-            Contracts to move, as a whole number of exchange contracts (e.g.
-            "10").
+            Contracts to move. Use increments of 0.01 when fractional trading is
+            enabled for the market, otherwise use whole contracts.
           x-oapi-codegen-extra-tags:
             validate: required
         price:

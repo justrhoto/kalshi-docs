@@ -21,6 +21,17 @@ the `FIX` tag.
 
 **December 10, 2026**
 
+Send `SecurityStatusRequest` (`35=e`) with `263=3` to receive the current
+status of a market before its live updates. See [Security Status](https://docs.kalshi.com/fix/market-data.md#security-status).
+
+**December 10, 2026**
+
+`GET /margin/markets` accepts up to 100 comma-separated market tickers in the
+`tickers` query parameter and returns only those markets. It combines with
+`status`, and tickers that are not perps markets are ignored.
+
+**December 10, 2026**
+
 Subscribers to `market_lifecycle_v2` receive `event_finalized` once every market in an
 event has settled, after the `settled` message for the last one. The message includes the
 `event_ticker` and `finalized_ts` in Unix seconds. Multivariate (`KXMVE`) and cover
