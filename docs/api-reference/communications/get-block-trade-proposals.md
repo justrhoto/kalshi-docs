@@ -86,7 +86,9 @@ paths:
             default: 100
         - name: status
           in: query
-          description: Filter block trade proposals by status
+          description: >-
+            Filter block trade proposals by status: pending, executed, cancelled
+            or rejected
           schema:
             type: string
       responses:
@@ -100,6 +102,10 @@ paths:
           $ref: '#/components/responses/BadRequestError'
         '401':
           $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+        '429':
+          $ref: '#/components/responses/RateLimitError'
         '500':
           $ref: '#/components/responses/InternalServerError'
       security:
@@ -192,11 +198,15 @@ components:
         price_centi_cents:
           type: integer
           format: int64
-          description: Price in centi-cents
+          description: >-
+            Price per contract in centi-cents, hundredths of a cent (5000 is
+            $0.50)
         centicount:
           type: integer
           format: int64
-          description: Number of contracts in centicounts
+          description: >-
+            Number of contracts in centicounts, hundredths of a contract (100 is
+            one contract)
         maker_side:
           type: string
           description: The maker side of the trade
@@ -267,6 +277,20 @@ components:
             $ref: '#/components/schemas/ErrorResponse'
     UnauthorizedError:
       description: Unauthorized - authentication required
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    ForbiddenError:
+      description: Forbidden - insufficient permissions
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    RateLimitError:
+      description: >-
+        Rate limit exceeded. The default cost is 10 tokens per request. Use GET
+        /trade-api/v2/account/endpoint_costs to list non-default endpoint costs.
       content:
         application/json:
           schema:

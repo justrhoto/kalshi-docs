@@ -111,8 +111,9 @@ components:
           type: string
           format: date-time
           description: >-
-            Estimated downtime for the current exchange maintenance window.
-            However, this is not guaranteed and can be extended.
+            Estimated time at which the exchange resumes from the current
+            maintenance window. However, this is not guaranteed and can be
+            extended.
           nullable: true
         exchange_index_statuses:
           type: array

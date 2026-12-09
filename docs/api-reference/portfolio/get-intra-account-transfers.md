@@ -7,7 +7,7 @@ url: https://docs.kalshi.com/api-reference/portfolio/get-intra-account-transfers
 
 # Get Intra Account Transfers
 
-> Endpoint for fetching intra-exchange account transfer history.
+> Endpoint for fetching intra-exchange account transfer history, newest first.
 
 
 
@@ -68,7 +68,9 @@ paths:
       tags:
         - portfolio
       summary: Get Intra Account Transfers
-      description: Endpoint for fetching intra-exchange account transfer history.
+      description: >-
+        Endpoint for fetching intra-exchange account transfer history, newest
+        first.
       operationId: GetIntraExchangeInstanceTransfers
       parameters:
         - $ref: '#/components/parameters/TransfersLimitQuery'

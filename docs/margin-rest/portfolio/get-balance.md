@@ -7,7 +7,7 @@ url: https://docs.kalshi.com/margin-rest/portfolio/get-balance
 
 # Get Balance
 
-> Endpoint for retrieving the balance breakdown for the authenticated direct margin user. Returns cash balance (aggregate and per-subaccount), position value, total balance, and maintenance margin requirement.
+> Endpoint for retrieving the balance breakdown for the authenticated user. Open to direct members and FCM members; a user who is not enabled for margin trading gets 403. Returns the account-wide settled funds and, for each subaccount, position value, account equity, maintenance and initial margin requirements, margin locked by resting orders, and available balance.
 Subaccount-restricted API keys read only their locked subaccount's balance, and the response omits the account-wide `settled_funds` total.
 Resource-bound MCP OAuth tokens may read the owner's balance with read::mcp_portfolio.
 
@@ -64,8 +64,11 @@ paths:
       summary: Get Balance
       description: >
         Endpoint for retrieving the balance breakdown for the authenticated
-        direct margin user. Returns cash balance (aggregate and per-subaccount),
-        position value, total balance, and maintenance margin requirement.
+        user. Open to direct members and FCM members; a user who is not enabled
+        for margin trading gets 403. Returns the account-wide settled funds and,
+        for each subaccount, position value, account equity, maintenance and
+        initial margin requirements, margin locked by resting orders, and
+        available balance.
 
         Subaccount-restricted API keys read only their locked subaccount's
         balance, and the response omits the account-wide `settled_funds` total.
@@ -177,9 +180,11 @@ components:
       type: string
       description: >-
         Fixed-point US dollar string. Most request fields accept 2-4 decimal
-        places (e.g., "0.56", "0.5600"); responses emit up to 6. Valid quote
-        intervals for a given market are constrained by that market's price
-        level structure.
+        places (e.g., "0.56", "0.5600"); responses emit up to 6. Order prices
+        for a given market must fall on that market's price grid. `tick_size` is
+        the smallest increment on that grid; a market can use a larger increment
+        in some price ranges, so a multiple of `tick_size` is not always a valid
+        price.
       example: '0.5600'
     ErrorResponse:
       type: object
@@ -265,10 +270,16 @@ components:
       type: http
       scheme: bearer
       description: >-
-        User OAuth access token with read::compliance_partner, issued to an
-        explicitly authorized partner. Accepted only on margin fills and margin
-        positions in this lane; generic read and partner client-credentials
-        tokens do not grant access.
+        User OAuth access token. A token a user grants to a connected app is
+        accepted with read::portfolio on margin balance, positions, orders (the
+        list and a single order), fills, funding history, corporate action
+        payment history and risk, and with write::trade on creating, amending,
+        decreasing and canceling a single margin order. A token with
+        read::compliance_partner, issued to an explicitly authorized partner, is
+        accepted only on margin fills and margin positions in this lane. A
+        resource-bound MCP token with read::mcp_portfolio is accepted on margin
+        balance, positions, orders, fills and risk. Generic read and partner
+        client-credentials tokens do not grant access.
 
 ````
 

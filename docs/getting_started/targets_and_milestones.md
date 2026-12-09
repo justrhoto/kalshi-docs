@@ -34,7 +34,7 @@ A milestone's `details.status`, when present, is maintained by a periodic backgr
 
 In practice, `related_event_tickers` is often a superset of `primary_event_tickers`.
 
-For example, a recent `Wyoming General Elections` `one_off_milestone` in Redshift had:
+For example, a `Wyoming General Elections` `one_off_milestone` had:
 
 * `primary_event_tickers`: `SENATEWY-26`
 * `related_event_tickers`: `SENATEWY-26`, `GOVPARTYWY-26`, and `KXHOUSERACE-WYAL-26`

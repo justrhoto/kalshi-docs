@@ -152,8 +152,8 @@ components:
         level:
           type: string
           description: >-
-            API usage level this grant confers (for example, expert, premier,
-            paragon, prime, or prestige).
+            API usage level this grant confers (for example, advanced, expert,
+            premier, paragon, prime, or prestige).
           example: prestige
         expires_ts:
           type: integer
@@ -166,7 +166,8 @@ components:
           type: string
           description: >-
             How the grant was created: "volume" (earned from trading volume) or
-            "manual" (assigned by Kalshi).
+            "manual" (assigned by Kalshi, or created by Upgrade Account API
+            Usage Level).
     ExchangeInstance:
       type: string
       enum:

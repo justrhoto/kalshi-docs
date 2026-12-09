@@ -162,6 +162,8 @@ components:
             - crypto
             - debit
             - apm
+            - bank_transfer
+            - cash_voucher
           description: Payment method used for the deposit.
         amount_cents:
           type: integer

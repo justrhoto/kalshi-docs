@@ -74,7 +74,9 @@ paths:
           schema:
             type: string
             format: date
-          description: Must be within 90 days of start_date.
+          description: >-
+            Exclusive end of the range. Must be after start_date and within 90
+            days of it.
       responses:
         '200':
           description: Successful response

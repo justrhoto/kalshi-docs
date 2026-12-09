@@ -110,8 +110,8 @@ components:
           type: string
           description: >-
             The subtrader to bind, spelled {your_account_id}_{suffix} with a
-            suffix of 1-16 characters of [a-z0-9]. Must already exist and belong
-            to you.
+            suffix of 1-16 characters of [A-Za-z0-9]. Must already exist and
+            belong to you.
     GenerateMarginFcmApiKeyResponse:
       type: object
       required:

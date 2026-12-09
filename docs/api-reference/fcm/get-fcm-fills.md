@@ -8,6 +8,7 @@ url: https://docs.kalshi.com/api-reference/fcm/get-fcm-fills
 # Get FCM Fills
 
 > Returns fills across the authenticated FCM's subtraders. Requires FCM member access.
+Each page holds up to 100 fills; pass the returned `cursor` to fetch the next page.
 
 
 
@@ -72,6 +73,9 @@ paths:
       description: >
         Returns fills across the authenticated FCM's subtraders. Requires FCM
         member access.
+
+        Each page holds up to 100 fills; pass the returned `cursor` to fetch the
+        next page.
       operationId: GetFCMFills
       parameters:
         - $ref: '#/components/parameters/MinTsQuery'
@@ -101,14 +105,16 @@ components:
     MinTsQuery:
       name: min_ts
       in: query
-      description: Filter items after this Unix timestamp
+      description: Filter items at or after this Unix timestamp
       schema:
         type: integer
         format: int64
     MaxTsQuery:
       name: max_ts
       in: query
-      description: Filter items before this Unix timestamp
+      description: >-
+        Filter items at or before this Unix timestamp. Get Credit History is the
+        exception; it returns only items before this timestamp.
       schema:
         type: integer
         format: int64

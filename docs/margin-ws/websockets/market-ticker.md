@@ -24,6 +24,9 @@ Requirements:
 - no additional channel-level auth beyond the authenticated WebSocket connection
 - market specification optional
 - supports `market_ticker`/`market_tickers`
+- supports `update_subscription` with `add_markets` and `delete_markets` on a subscription that names markets. A subscription that names no markets cannot be updated; `update_subscription` and a repeated `subscribe` return error code 13
+- on a subscription that names markets, removing its last market with `delete_markets` removes the filter: it then receives every market and still accepts `update_subscription`
+- messages carry no `seq`
 
 
 
@@ -72,6 +75,17 @@ description: >
   - market specification optional
 
   - supports `market_ticker`/`market_tickers`
+
+  - supports `update_subscription` with `add_markets` and `delete_markets` on a
+  subscription that names markets. A subscription that names no markets cannot
+  be updated; `update_subscription` and a repeated `subscribe` return error code
+  13
+
+  - on a subscription that names markets, removing its last market with
+  `delete_markets` removes the filter: it then receives every market and still
+  accepts `update_subscription`
+
+  - messages carry no `seq`
 servers:
   - id: production
     protocol: wss
@@ -472,7 +486,9 @@ securitySchemes:
   - id: apiKey
     name: apiKey
     type: apiKey
-    description: API key authentication required for margin WebSocket connections.
+    description: |
+      API key authentication required for margin WebSocket connections.
+      The API key headers are provided during the WebSocket handshake.
     in: user
     extensions: []
 

@@ -7,7 +7,7 @@ url: https://docs.kalshi.com/margin-rest/portfolio/create-subaccount
 
 # Create Subaccount
 
-> Creates a new subaccount for the authenticated user in the margin exchange. Subaccounts are numbered sequentially starting from 1. Maximum 63 numbered subaccounts per user (64 including the primary account).
+> Creates a new subaccount for the authenticated user in the margin exchange. This endpoint is available on the Advanced API tier and above; on the Basic tier it returns 403 with code `subaccount_creation_requires_advanced_api_usage_level`. The demo environment does not enforce the tier requirement. Subaccounts are numbered sequentially starting from 1. Maximum 63 numbered subaccounts per user (64 including the primary account).
 
 
 
@@ -58,8 +58,12 @@ paths:
       summary: Create Subaccount
       description: >-
         Creates a new subaccount for the authenticated user in the margin
-        exchange. Subaccounts are numbered sequentially starting from 1. Maximum
-        63 numbered subaccounts per user (64 including the primary account).
+        exchange. This endpoint is available on the Advanced API tier and above;
+        on the Basic tier it returns 403 with code
+        `subaccount_creation_requires_advanced_api_usage_level`. The demo
+        environment does not enforce the tier requirement. Subaccounts are
+        numbered sequentially starting from 1. Maximum 63 numbered subaccounts
+        per user (64 including the primary account).
       operationId: CreateMarginSubaccount
       responses:
         '201':

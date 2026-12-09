@@ -85,12 +85,16 @@ paths:
         - name: tags
           in: query
           required: false
+          description: >-
+            Comma-separated list of tags. Returns series that have at least one
+            of the listed tags.
           schema:
             type: string
           x-go-type-skip-optional-pointer: true
         - name: include_product_metadata
           in: query
           required: false
+          description: If true, includes `product_metadata` in each returned series.
           schema:
             type: boolean
             default: false

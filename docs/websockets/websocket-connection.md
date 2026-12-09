@@ -19,8 +19,17 @@ exponential backoff rather than in a tight loop, and close connections you no lo
 
 **One subscription per channel:** a connection holds at most one subscription to each channel. A `subscribe` naming a channel
 you are already subscribed to does not create a second subscription or return `subscribed`. It is applied to the existing `sid`:
-on channels with a market filter it adds the listed markets and returns `ok`, or returns an `error`. To change other parameters,
-`unsubscribe`, wait for `unsubscribed`, then `subscribe` again.
+on channels with a market filter it adds the listed markets and returns `ok`, or returns an `error`. An empty filter means all
+markets, so on a `trade`, `fill`, `market_positions` or `user_orders` subscription created without a market filter the listed markets
+become its filter and it stops receiving the others. A `ticker` subscription created without a market filter cannot be narrowed
+this way: the repeated `subscribe`, like `update_subscription`, returns error code 13, so `unsubscribe`, wait for `unsubscribed`, then `subscribe` again
+naming the markets. `orderbook_delta` always has a market filter. To change other parameters, `unsubscribe`, wait for `unsubscribed`, then `subscribe` again.
+
+**Singular and plural market parameters:** `market_ticker` names one market and `market_tickers` names several; send one of them, not both.
+If a command gives both, the `subscribe` that creates a subscription uses `market_tickers` and ignores `market_ticker`, while a repeated
+`subscribe` or an `update_subscription` uses `market_ticker` and ignores `market_tickers`. `user_orders` is the exception on those later
+commands: it reads only `market_tickers`. `market_id` and `market_ids` follow the same rule. On `ticker`, the `subscribe` that creates a
+subscription applies tickers and IDs together; later commands that give a ticker ignore `market_id`/`market_ids`.
 
 
 
@@ -67,9 +76,36 @@ description: >
   `subscribed`. It is applied to the existing `sid`:
 
   on channels with a market filter it adds the listed markets and returns `ok`,
-  or returns an `error`. To change other parameters,
+  or returns an `error`. An empty filter means all
 
-  `unsubscribe`, wait for `unsubscribed`, then `subscribe` again.
+  markets, so on a `trade`, `fill`, `market_positions` or `user_orders`
+  subscription created without a market filter the listed markets
+
+  become its filter and it stops receiving the others. A `ticker` subscription
+  created without a market filter cannot be narrowed
+
+  this way: the repeated `subscribe`, like `update_subscription`, returns error
+  code 13, so `unsubscribe`, wait for `unsubscribed`, then `subscribe` again
+
+  naming the markets. `orderbook_delta` always has a market filter. To change
+  other parameters, `unsubscribe`, wait for `unsubscribed`, then `subscribe`
+  again.
+
+
+  **Singular and plural market parameters:** `market_ticker` names one market
+  and `market_tickers` names several; send one of them, not both.
+
+  If a command gives both, the `subscribe` that creates a subscription uses
+  `market_tickers` and ignores `market_ticker`, while a repeated
+
+  `subscribe` or an `update_subscription` uses `market_ticker` and ignores
+  `market_tickers`. `user_orders` is the exception on those later
+
+  commands: it reads only `market_tickers`. `market_id` and `market_ids` follow
+  the same rule. On `ticker`, the `subscribe` that creates a
+
+  subscription applies tickers and IDs together; later commands that give a
+  ticker ignore `market_id`/`market_ids`.
 servers:
   - id: production
     protocol: wss
@@ -112,7 +148,7 @@ operations:
 
                   If the id is set to 0, the server treats it the same way as if
                   there was no id.
-                required: true
+                required: false
               - name: cmd
                 type: string
                 description: update_subscription
@@ -148,7 +184,6 @@ operations:
         jsonPayloadSchema:
           type: object
           required:
-            - id
             - cmd
             - params
           properties:
@@ -235,7 +270,7 @@ operations:
 
                   If the id is set to 0, the server treats it the same way as if
                   there was no id.
-                required: true
+                required: false
               - name: cmd
                 type: string
                 description: subscribe
@@ -447,7 +482,6 @@ operations:
         jsonPayloadSchema:
           type: object
           required:
-            - id
             - cmd
             - params
           properties:
@@ -713,7 +747,7 @@ operations:
 
                   If the id is set to 0, the server treats it the same way as if
                   there was no id.
-                required: true
+                required: false
               - name: cmd
                 type: string
                 description: unsubscribe
@@ -737,7 +771,6 @@ operations:
         jsonPayloadSchema:
           type: object
           required:
-            - id
             - cmd
             - params
           properties:
@@ -803,7 +836,7 @@ operations:
 
                   If the id is set to 0, the server treats it the same way as if
                   there was no id.
-                required: true
+                required: false
               - name: cmd
                 type: string
                 description: list_subscriptions
@@ -812,7 +845,6 @@ operations:
         jsonPayloadSchema:
           type: object
           required:
-            - id
             - cmd
           properties:
             id: *ref_0
@@ -859,7 +891,7 @@ operations:
 
                   If the id is set to 0, the server treats it the same way as if
                   there was no id.
-                required: true
+                required: false
               - name: cmd
                 type: string
                 description: update_subscription
@@ -878,7 +910,7 @@ operations:
                     type: array
                     description: >-
                       Array containing exactly one subscription ID (alternative
-                      to sid). Either sid or sids must be provided, not both.
+                      to sid). If both are sent, a one-entry sids is used.
                     required: false
                     properties:
                       - name: item
@@ -931,7 +963,6 @@ operations:
         jsonPayloadSchema: &ref_6
           type: object
           required:
-            - id
             - cmd
             - params
           properties:
@@ -950,7 +981,7 @@ operations:
                   type: array
                   description: >-
                     Array containing exactly one subscription ID (alternative to
-                    sid). Either sid or sids must be provided, not both.
+                    sid). If both are sent, a one-entry sids is used.
                   items: *ref_3
                   minItems: 1
                   maxItems: 1
@@ -1038,7 +1069,7 @@ operations:
 
                   If the id is set to 0, the server treats it the same way as if
                   there was no id.
-                required: true
+                required: false
               - name: cmd
                 type: string
                 description: update_subscription
@@ -1057,7 +1088,7 @@ operations:
                     type: array
                     description: >-
                       Array containing exactly one subscription ID (alternative
-                      to sid). Either sid or sids must be provided, not both.
+                      to sid). If both are sent, a one-entry sids is used.
                     required: false
                     properties:
                       - name: item
@@ -1156,7 +1187,7 @@ operations:
 
                   If the id is set to 0, the server treats it the same way as if
                   there was no id.
-                required: true
+                required: false
               - name: cmd
                 type: string
                 description: update_subscription
@@ -1175,7 +1206,7 @@ operations:
                     type: array
                     description: >-
                       Array containing exactly one subscription ID (alternative
-                      to sid). Either sid or sids must be provided, not both.
+                      to sid). If both are sent, a one-entry sids is used.
                     required: false
                     properties:
                       - name: item
@@ -1276,7 +1307,7 @@ operations:
 
                   If the id is set to 0, the server treats it the same way as if
                   there was no id.
-                required: true
+                required: false
               - name: cmd
                 type: string
                 description: update_subscription
@@ -1295,7 +1326,7 @@ operations:
                     type: array
                     description: >-
                       Array containing exactly one subscription ID (alternative
-                      to sid). Either sid or sids must be provided, not both.
+                      to sid). If both are sent, a one-entry sids is used.
                     required: false
                     properties:
                       - name: item
@@ -1335,7 +1366,6 @@ operations:
         jsonPayloadSchema:
           type: object
           required:
-            - id
             - cmd
             - params
           properties:
@@ -1354,7 +1384,7 @@ operations:
                   type: array
                   description: >-
                     Array containing exactly one subscription ID (alternative to
-                    sid). Either sid or sids must be provided, not both.
+                    sid). If both are sent, a one-entry sids is used.
                   items: *ref_3
                   minItems: 1
                   maxItems: 1
@@ -1436,7 +1466,7 @@ operations:
 
                   If the id is set to 0, the server treats it the same way as if
                   there was no id.
-                required: true
+                required: false
               - name: cmd
                 type: string
                 description: update_subscription
@@ -1494,7 +1524,6 @@ operations:
         jsonPayloadSchema:
           type: object
           required:
-            - id
             - cmd
             - params
           properties:
@@ -2338,7 +2367,8 @@ operations:
 
                       - 1: Unable to process message - General processing error
 
-                      - 2: Params required - Missing params object in command
+                      - 2: Params required - Missing params object in command,
+                      or a first orderbook_delta subscribe without a market
 
                       - 3: Channels required - Missing channels array in
                       subscribe
@@ -2357,9 +2387,10 @@ operations:
 
                       - 10: Channel error - Channel-specific error
 
-                      - 11: Invalid parameter - Malformed parameter value, or
-                      update_interval_ms differs from the existing orderbook
-                      subscription
+                      - 11: Invalid parameter - A parameter value the server
+                      rejects, such as a non-empty market id that is not a valid
+                      UUID or an update_interval_ms that differs from the
+                      existing orderbook subscription
 
                       - 12: Exactly one subscription ID is required - For
                       update_subscription
@@ -2397,10 +2428,13 @@ operations:
                       outbound buffer was exceeded
 
                       - 26: Subscription market limit exceeded - Adding markets
-                      would exceed the per-subscription market limit
+                      would take an orderbook_delta subscription over 500,000
+                      markets. No markets are added to that subscription
 
-                      - 27: Too many requests - The subscription exceeded its
-                      command rate limit
+                      - 27: Too many requests - subscribe / add_markets commands
+                      for an orderbook_delta subscription were sent too fast. No
+                      markets are added to that subscription; wait briefly and
+                      send its markets again
 
                       - 28: Underlying tickers required - Missing
                       underlying_tickers for
@@ -2492,7 +2526,8 @@ operations:
 
                     - 1: Unable to process message - General processing error
 
-                    - 2: Params required - Missing params object in command
+                    - 2: Params required - Missing params object in command, or
+                    a first orderbook_delta subscribe without a market
 
                     - 3: Channels required - Missing channels array in subscribe
 
@@ -2509,9 +2544,10 @@ operations:
 
                     - 10: Channel error - Channel-specific error
 
-                    - 11: Invalid parameter - Malformed parameter value, or
-                    update_interval_ms differs from the existing orderbook
-                    subscription
+                    - 11: Invalid parameter - A parameter value the server
+                    rejects, such as a non-empty market id that is not a valid
+                    UUID or an update_interval_ms that differs from the existing
+                    orderbook subscription
 
                     - 12: Exactly one subscription ID is required - For
                     update_subscription
@@ -2549,10 +2585,13 @@ operations:
                     outbound buffer was exceeded
 
                     - 26: Subscription market limit exceeded - Adding markets
-                    would exceed the per-subscription market limit
+                    would take an orderbook_delta subscription over 500,000
+                    markets. No markets are added to that subscription
 
-                    - 27: Too many requests - The subscription exceeded its
-                    command rate limit
+                    - 27: Too many requests - subscribe / add_markets commands
+                    for an orderbook_delta subscription were sent too fast. No
+                    markets are added to that subscription; wait briefly and
+                    send its markets again
 
                     - 28: Underlying tickers required - Missing
                     underlying_tickers for

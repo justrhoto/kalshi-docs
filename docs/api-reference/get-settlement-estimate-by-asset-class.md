@@ -112,9 +112,7 @@ components:
       properties:
         user_breakdown:
           $ref: '#/components/schemas/SettlementEstimate'
-          description: >-
-            Estimated next settlement for this asset class. Null when the member
-            has no activity in this asset class.
+          description: Estimated next settlement for this asset class.
         subtrader_breakdowns:
           type: object
           description: Map of subtrader ID to that portfolio's settlement estimate.

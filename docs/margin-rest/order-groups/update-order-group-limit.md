@@ -81,8 +81,12 @@ paths:
           $ref: '#/components/responses/BadRequestError'
         '401':
           $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
         '404':
           $ref: '#/components/responses/NotFoundError'
+        '429':
+          $ref: '#/components/responses/RateLimitError'
         '500':
           $ref: '#/components/responses/InternalServerError'
       security:
@@ -118,10 +122,10 @@ components:
           format: int64
           minimum: 1
           description: >-
-            New maximum number of contracts that can be matched within this
-            group over a rolling 15-second window. Whole contracts only. Provide
-            contracts_limit or contracts_limit_fp; if both provided they must
-            match.
+            New contracts limit for this group over a rolling window. The group
+            triggers when the contracts matched in the window exceed this
+            number. Whole contracts only. Provide contracts_limit or
+            contracts_limit_fp; if both provided they must match.
           x-go-type-skip-optional-pointer: true
           x-oapi-codegen-extra-tags:
             validate: omitempty,gte=1
@@ -129,10 +133,11 @@ components:
           $ref: '#/components/schemas/FixedPointCount'
           nullable: true
           description: >-
-            String representation of the new maximum number of contracts that
-            can be matched within this group over a rolling 15-second window.
-            Provide contracts_limit or contracts_limit_fp; if both provided they
-            must match.
+            String representation of the new contracts limit for this group over
+            a rolling window. The group triggers when the contracts matched in
+            the window exceed this number. Must be a whole number of contracts
+            (e.g. "100.00"). Provide contracts_limit or contracts_limit_fp; if
+            both provided they must match.
     EmptyResponse:
       type: object
       description: An empty response body
@@ -173,8 +178,22 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/ErrorResponse'
+    ForbiddenError:
+      description: Forbidden - insufficient permissions
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
     NotFoundError:
       description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    RateLimitError:
+      description: >-
+        Rate limit exceeded. The default cost is 10 tokens per request. Use GET
+        /trade-api/v2/account/endpoint_costs to list non-default endpoint costs.
       content:
         application/json:
           schema:

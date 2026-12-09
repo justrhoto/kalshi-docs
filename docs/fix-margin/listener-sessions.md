@@ -55,6 +55,7 @@ Listener sessions are strictly read-only. The following message types will be **
 * OrderCancelRequest (35=F)
 * OrderCancelReplaceRequest (35=G)
 * OrderMassCancelRequest (35=q)
+* OrderGroupRequest (35=UOG)
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

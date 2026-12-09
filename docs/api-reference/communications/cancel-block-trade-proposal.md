@@ -7,7 +7,7 @@ url: https://docs.kalshi.com/api-reference/communications/cancel-block-trade-pro
 
 # Cancel Block Trade Proposal
 
->  Endpoint for cancelling a pending block trade proposal. Only the proposer can cancel it.
+>  Endpoint for cancelling a pending block trade proposal. Only the proposer can cancel it. A proposal that is no longer pending returns 409.
 
 
 
@@ -68,7 +68,7 @@ paths:
       tags:
         - communications
       summary: Cancel Block Trade Proposal
-      description: ' Endpoint for cancelling a pending block trade proposal. Only the proposer can cancel it.'
+      description: ' Endpoint for cancelling a pending block trade proposal. Only the proposer can cancel it. A proposal that is no longer pending returns 409.'
       operationId: CancelBlockTradeProposal
       parameters:
         - name: block_trade_proposal_id
@@ -84,8 +84,14 @@ paths:
           $ref: '#/components/responses/BadRequestError'
         '401':
           $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
         '404':
           $ref: '#/components/responses/NotFoundError'
+        '409':
+          $ref: '#/components/responses/ConflictError'
+        '429':
+          $ref: '#/components/responses/RateLimitError'
         '500':
           $ref: '#/components/responses/InternalServerError'
       security:
@@ -106,8 +112,28 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/ErrorResponse'
+    ForbiddenError:
+      description: Forbidden - insufficient permissions
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
     NotFoundError:
       description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    ConflictError:
+      description: Conflict - resource already exists or cannot be modified
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    RateLimitError:
+      description: >-
+        Rate limit exceeded. The default cost is 10 tokens per request. Use GET
+        /trade-api/v2/account/endpoint_costs to list non-default endpoint costs.
       content:
         application/json:
           schema:

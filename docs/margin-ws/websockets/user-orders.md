@@ -11,8 +11,10 @@ url: https://docs.kalshi.com/margin-ws/websockets/user-orders
 
 Requirements:
 - authenticated connection
-- market specification optional via `market_tickers`
-- supports `update_subscription` with `add_markets` and `delete_markets`
+- market specification optional via `market_ticker` or `market_tickers` on the initial `subscribe`
+- supports `update_subscription` with `add_markets` and `delete_markets`; these, and a repeated `subscribe`, read only `market_tickers`
+- an empty market filter means all markets, so adding markets to a subscription created without a filter narrows it: after `add_markets`, or a repeated `subscribe` naming markets, it receives only those markets. Removing the last market with `delete_markets` removes the filter, and the subscription receives all your orders again
+- messages carry no `seq`
 
 
 
@@ -31,9 +33,19 @@ description: >
 
   - authenticated connection
 
-  - market specification optional via `market_tickers`
+  - market specification optional via `market_ticker` or `market_tickers` on the
+  initial `subscribe`
 
-  - supports `update_subscription` with `add_markets` and `delete_markets`
+  - supports `update_subscription` with `add_markets` and `delete_markets`;
+  these, and a repeated `subscribe`, read only `market_tickers`
+
+  - an empty market filter means all markets, so adding markets to a
+  subscription created without a filter narrows it: after `add_markets`, or a
+  repeated `subscribe` naming markets, it receives only those markets. Removing
+  the last market with `delete_markets` removes the filter, and the subscription
+  receives all your orders again
+
+  - messages carry no `seq`
 servers:
   - id: production
     protocol: wss
@@ -387,7 +399,9 @@ securitySchemes:
   - id: apiKey
     name: apiKey
     type: apiKey
-    description: API key authentication required for margin WebSocket connections.
+    description: |
+      API key authentication required for margin WebSocket connections.
+      The API key headers are provided during the WebSocket handshake.
     in: user
     extensions: []
 

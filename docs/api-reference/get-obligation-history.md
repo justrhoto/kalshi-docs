@@ -71,7 +71,9 @@ paths:
             type: integer
             default: 20
             maximum: 100
-          description: Number of results per page.
+          description: >-
+            Number of results per page. A value below 1 or above 100 is not
+            rejected: the request returns 20 results per page.
         - name: cursor
           in: query
           required: false
@@ -122,7 +124,7 @@ components:
           type: string
           description: >-
             Opaque cursor; pass as the `cursor` query param to fetch the next
-            page. Absent when there are no more results.
+            page until it is absent. The final page may be empty.
     ObligationEntry:
       allOf:
         - $ref: '#/components/schemas/ObligationInfo'

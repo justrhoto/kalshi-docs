@@ -14,6 +14,7 @@ url: https://docs.kalshi.com/websockets/multivariate-market-and-event-lifecycle
 - Receives all multivariate market lifecycle notifications (`market_ticker` filters are not supported)
 - Only emits lifecycle updates for multivariate events
 - Event creation notifications
+- Takes no subscription updates: an `update_subscription` with any action, and a repeated `subscribe`, that pass command validation return `ok` and change nothing. A command that fails validation returns that validation error instead (see the error code table). This channel never returns error code 13
 
 **Use case:** Tracking multivariate market lifecycle including creation, de(activation), close date changes, determination, settlement
 
@@ -41,6 +42,11 @@ description: >
   - Only emits lifecycle updates for multivariate events
 
   - Event creation notifications
+
+  - Takes no subscription updates: an `update_subscription` with any action, and
+  a repeated `subscribe`, that pass command validation return `ok` and change
+  nothing. A command that fails validation returns that validation error instead
+  (see the error code table). This channel never returns error code 13
 
 
   **Use case:** Tracking multivariate market lifecycle including creation,

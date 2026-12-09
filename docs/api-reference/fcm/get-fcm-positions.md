@@ -114,8 +114,10 @@ paths:
         - name: count_filter
           in: query
           description: >-
-            Restricts the positions to those with any of following fields with
-            non-zero values, as a comma separated list
+            Comma-separated filters combined with OR: `position` (non-zero net
+            contracts), `total_traded` (any contracts traded, including fully
+            exited positions). Any other value returns 400. Omit for no count
+            filter.
           schema:
             type: string
         - name: settlement_status

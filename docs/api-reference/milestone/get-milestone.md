@@ -191,7 +191,7 @@ components:
         last_updated_ts:
           type: string
           format: date-time
-          description: Last time this structured target was updated.
+          description: Last time this milestone was updated.
 
 ````
 

@@ -21,6 +21,12 @@ Manage order groups with Create, Reset, Delete, Trigger, and Update operations.
 | - | - | - | - |
 | 20131 | OrderGroupAction | Operation to perform | Create\<1>, Reset\<2>, Delete\<3>, Trigger\<4>, Update\<5> |
 
+### Optional Fields
+
+| Tag | Name | Description | Type/Values |
+| - | - | - | - |
+| 79 | AllocAccount | Subaccount number (0-63). When provided on any action, the request targets the order group belonging to that subaccount. Omit (or set to 0) to operate on the primary account. With an API key restricted to one subaccount, omitting it (or sending 0) targets that subaccount, and any other subaccount is rejected. With an API key restricted to one FCM customer account, omitting it (or sending 0) targets that customer account, and any other value is rejected. | Integer |
+
 ### Fields by Action
 
 #### Create (Action=1)
@@ -106,6 +112,8 @@ Response to order group management requests.
 | Tag | Name | Description |
 | - | - | - |
 | 20130 | OrderGroupID | ID of the order group |
+| 20132 | OrderGroupContractsLimit | Contracts limit from the request (only on Create and Update responses) |
+| 79 | AllocAccount | Subaccount number (0-63) that owns the group; `0` for the primary account or a non-numeric account, such as an FCM customer account |
 
 > [!NOTE]
 >

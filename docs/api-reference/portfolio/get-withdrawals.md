@@ -162,6 +162,7 @@ components:
             - crypto
             - debit
             - apm
+            - bank_transfer
           description: Payment type used for the withdrawal.
         amount_cents:
           type: integer

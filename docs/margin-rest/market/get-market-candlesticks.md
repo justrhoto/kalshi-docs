@@ -7,7 +7,7 @@ url: https://docs.kalshi.com/margin-rest/market/get-market-candlesticks
 
 # Get Market Candlesticks
 
-> Endpoint for fetching candlestick data for a margin market.
+> Endpoint for fetching candlestick data for a margin market. One request can span at most 5,000 periods. If the minutes between `start_ts` and `end_ts` divided by `period_interval` exceed 5,000, the request is rejected with 400 `bad_request`. `start_ts` and `end_ts` must be in seconds; millisecond values are rejected with 400 `bad_request`. A ticker that is not a margin market returns 200 with an empty `candlesticks` array.
 
 
 
@@ -56,7 +56,14 @@ paths:
       tags:
         - market
       summary: Get Market Candlesticks
-      description: Endpoint for fetching candlestick data for a margin market.
+      description: >-
+        Endpoint for fetching candlestick data for a margin market. One request
+        can span at most 5,000 periods. If the minutes between `start_ts` and
+        `end_ts` divided by `period_interval` exceed 5,000, the request is
+        rejected with 400 `bad_request`. `start_ts` and `end_ts` must be in
+        seconds; millisecond values are rejected with 400 `bad_request`. A
+        ticker that is not a margin market returns 200 with an empty
+        `candlesticks` array.
       operationId: GetMarginMarketCandlesticks
       parameters:
         - in: path
@@ -338,9 +345,11 @@ components:
       type: string
       description: >-
         Fixed-point US dollar string. Most request fields accept 2-4 decimal
-        places (e.g., "0.56", "0.5600"); responses emit up to 6. Valid quote
-        intervals for a given market are constrained by that market's price
-        level structure.
+        places (e.g., "0.56", "0.5600"); responses emit up to 6. Order prices
+        for a given market must fall on that market's price grid. `tick_size` is
+        the smallest increment on that grid; a market can use a larger increment
+        in some price ranges, so a multiple of `tick_size` is not always a valid
+        price.
       example: '0.5600'
   responses:
     BadRequestError:

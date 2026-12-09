@@ -130,6 +130,9 @@ components:
             requesting FCM.
         limit:
           $ref: '#/components/schemas/FixedPointDollars'
+          description: >-
+            Daily premium cap in dollars. Must be non-negative with at most 4
+            decimal places; a whole-dollar string such as "100" is accepted.
     EmptyResponse:
       type: object
       description: An empty response body

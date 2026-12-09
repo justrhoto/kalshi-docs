@@ -132,7 +132,9 @@ components:
           $ref: '#/components/schemas/ExchangeInstance'
         level:
           type: string
-          description: API usage level this grant confers (e.g. premier, paragon, prime).
+          description: >-
+            API usage level this grant confers (for example, advanced, expert,
+            premier, paragon, prime, or prestige).
         expires_ts:
           type: integer
           format: int64
@@ -144,7 +146,8 @@ components:
           type: string
           description: >-
             How the grant was created: "volume" (earned from trading volume) or
-            "manual" (assigned by Kalshi).
+            "manual" (assigned by Kalshi, or created by the Predictions Upgrade
+            Account API Usage Level endpoint).
     ExchangeInstance:
       type: string
       enum:

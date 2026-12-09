@@ -7,12 +7,14 @@ url: https://docs.kalshi.com/margin-ws/websockets/user-fills
 
 # User Fills
 
-> Private fill notifications for the authenticated user on the margin exchange.
+> Private fill notifications for the authenticated user on the margin exchange. `side` is `bid` when you bought and `ask` when you sold.
 
 Requirements:
 - authenticated connection
 - market specification optional via `market_ticker` or `market_tickers`
 - supports `update_subscription` with `add_markets` and `delete_markets`
+- an empty market filter means all markets, so adding markets to a subscription created without a filter narrows it: after `add_markets`, or a repeated `subscribe` naming markets, it receives only those markets. Removing the last market with `delete_markets` removes the filter, and the subscription receives all your fills again
+- messages carry no `seq`
 
 
 
@@ -22,13 +24,26 @@ Requirements:
 ````yaml perps_asyncapi.yaml fill
 id: fill
 title: User Fills
-description: |
+description: >
   Private fill notifications for the authenticated user on the margin exchange.
+  `side` is `bid` when you bought and `ask` when you sold.
+
 
   Requirements:
+
   - authenticated connection
+
   - market specification optional via `market_ticker` or `market_tickers`
+
   - supports `update_subscription` with `add_markets` and `delete_markets`
+
+  - an empty market filter means all markets, so adding markets to a
+  subscription created without a filter narrows it: after `add_markets`, or a
+  repeated `subscribe` naming markets, it receives only those markets. Removing
+  the last market with `delete_markets` removes the filter, and the subscription
+  receives all your fills again
+
+  - messages carry no `seq`
 servers:
   - id: production
     protocol: wss
@@ -306,7 +321,9 @@ securitySchemes:
   - id: apiKey
     name: apiKey
     type: apiKey
-    description: API key authentication required for margin WebSocket connections.
+    description: |
+      API key authentication required for margin WebSocket connections.
+      The API key headers are provided during the WebSocket handshake.
     in: user
     extensions: []
 

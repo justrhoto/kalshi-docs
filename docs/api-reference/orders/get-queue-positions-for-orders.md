@@ -7,7 +7,7 @@ url: https://docs.kalshi.com/api-reference/orders/get-queue-positions-for-orders
 
 # Get Queue Positions for Orders
 
->  Endpoint for getting queue positions for all resting orders. Queue position represents the number of contracts that need to be matched before an order receives a partial or full match, determined using price-time priority.
+>  Endpoint for getting queue positions for the resting orders of one subaccount in the given markets. Exactly one of `market_tickers` or `event_ticker` is required; sending both or neither returns `400`. Queue position is the number of contracts currently resting ahead of an order on the same side at the same price, by price-time priority. Orders at better prices are not counted, and the number falls when orders ahead are filled or canceled.
 
 
 
@@ -68,17 +68,24 @@ paths:
       tags:
         - orders
       summary: Get Queue Positions for Orders
-      description: ' Endpoint for getting queue positions for all resting orders. Queue position represents the number of contracts that need to be matched before an order receives a partial or full match, determined using price-time priority.'
+      description: ' Endpoint for getting queue positions for the resting orders of one subaccount in the given markets. Exactly one of `market_tickers` or `event_ticker` is required; sending both or neither returns `400`. Queue position is the number of contracts currently resting ahead of an order on the same side at the same price, by price-time priority. Orders at better prices are not counted, and the number falls when orders ahead are filled or canceled.'
       operationId: GetOrderQueuePositions
       parameters:
         - name: market_tickers
           in: query
-          description: Comma-separated list of market tickers to filter by
+          description: >-
+            Comma-separated list of market tickers to filter by. Cannot be
+            combined with `event_ticker`.
           schema:
             type: string
         - name: event_ticker
           in: query
-          description: Event ticker to filter by
+          description: >-
+            Event ticker to filter by; only the event's markets matching the Get
+            Markets `status=open` filter are included. That filter tests the
+            stored status, so it can include a market that has passed its close
+            time and is already returned with `status` `closed`. Cannot be
+            combined with `market_tickers`.
           schema:
             type: string
         - $ref: '#/components/parameters/SubaccountQueryDefaultPrimary'
@@ -138,7 +145,10 @@ components:
           description: The market ticker
         queue_position_fp:
           $ref: '#/components/schemas/FixedPointCount'
-          description: The number of preceding shares before the order in the queue.
+          description: >-
+            The number of contracts currently resting ahead of the order on the
+            same side at the same price. For a resting order, `0.00` means it is
+            first in the queue at that price.
     ErrorResponse:
       type: object
       properties:

@@ -11,7 +11,7 @@ url: https://docs.kalshi.com/getting_started/orderbook_responses
 
 ## Getting Orderbook Data
 
-The [Get Market Orderbook](https://docs.kalshi.com/api-reference/market/get-market-order-book) endpoint returns the current state of bids for a specific market.
+The [Get Market Orderbook](https://docs.kalshi.com/api-reference/market/get-market-orderbook.md) endpoint returns the current state of bids for a specific market.
 
 ### Request Format
 

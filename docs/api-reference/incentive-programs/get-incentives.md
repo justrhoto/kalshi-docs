@@ -165,7 +165,9 @@ components:
             $ref: '#/components/schemas/IncentiveProgram'
         next_cursor:
           type: string
-          description: Cursor for pagination to get the next page of results
+          description: >-
+            Cursor for pagination to get the next page of results. Pass it as
+            `cursor`. Empty when there are no more results.
     ErrorResponse:
       type: object
       properties:

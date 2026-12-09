@@ -7,7 +7,7 @@ url: https://docs.kalshi.com/api-reference/portfolio/get-subaccount-transfers
 
 # Get Subaccount Transfers
 
-> Gets a paginated list of all transfers between subaccounts for the authenticated user.
+> Gets a paginated list of all transfers between subaccounts for the authenticated user, newest first.
 
 
 
@@ -70,7 +70,7 @@ paths:
       summary: Get Subaccount Transfers
       description: >-
         Gets a paginated list of all transfers between subaccounts for the
-        authenticated user.
+        authenticated user, newest first.
       operationId: GetSubaccountTransfers
       parameters:
         - $ref: '#/components/parameters/LimitQuery'

@@ -7,7 +7,7 @@ url: https://docs.kalshi.com/api-reference/portfolio/get-total-resting-order-val
 
 # Get Total Resting Order Value
 
->  Endpoint for getting the total value, in cents, of resting orders. This endpoint is only intended for use by FCM members (rare). Note: If you're uncertain about this endpoint, it likely does not apply to you.
+>  Endpoint for getting the total value of resting orders, in total and per exchange index. Available to FCM member accounts only (rare); other accounts receive 403 with code `permission_denied`. Note: If you're uncertain about this endpoint, it likely does not apply to you.
 
 
 
@@ -68,7 +68,7 @@ paths:
       tags:
         - portfolio
       summary: Get Total Resting Order Value
-      description: ' Endpoint for getting the total value, in cents, of resting orders. This endpoint is only intended for use by FCM members (rare). Note: If you''re uncertain about this endpoint, it likely does not apply to you.'
+      description: ' Endpoint for getting the total value of resting orders, in total and per exchange index. Available to FCM member accounts only (rare); other accounts receive 403 with code `permission_denied`. Note: If you''re uncertain about this endpoint, it likely does not apply to you.'
       operationId: GetPortfolioRestingOrderTotalValue
       responses:
         '200':

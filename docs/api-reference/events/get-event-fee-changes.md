@@ -7,7 +7,9 @@ url: https://docs.kalshi.com/api-reference/events/get-event-fee-changes
 
 # Get Event Fee Changes
 
-> Event fees are an override layered on top of the parent series' fee structure. If `fee_type_override` and `fee_multiplier_override` are null, that indicates the override is cleared.
+> Endpoint for getting scheduled changes to event fee overrides that have not yet taken effect, ordered by scheduled time, latest first.
+
+Event fees are an override layered on top of the parent series' fee structure. If `fee_type_override` and `fee_multiplier_override` are null, that indicates the override is cleared.
 
 
 
@@ -70,6 +72,10 @@ paths:
         - events
       summary: Get Event Fee Changes
       description: >
+        Endpoint for getting scheduled changes to event fee overrides that have
+        not yet taken effect, ordered by scheduled time, latest first.
+
+
         Event fees are an override layered on top of the parent series' fee
         structure. If `fee_type_override` and `fee_multiplier_override` are
         null, that indicates the override is cleared.
@@ -78,6 +84,9 @@ paths:
         - name: event_ticker
           in: query
           required: false
+          description: >-
+            Only return fee changes for this event. Omit to return fee changes
+            for all events.
           schema:
             type: string
           x-go-type-skip-optional-pointer: true
