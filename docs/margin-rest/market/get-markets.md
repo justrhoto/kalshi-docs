@@ -123,6 +123,7 @@ components:
         - title
         - underlying_ticker
         - contract_size
+        - reporting_contract_size
         - underlying_multiplier
         - tick_size
         - fractional_trading_enabled
@@ -179,6 +180,12 @@ components:
             fixed-point number with 6 decimal places. Prices are per contract,
             and track the underlying asset's price × `underlying_multiplier` ×
             `contract_size`.
+        reporting_contract_size:
+          type: string
+          description: >-
+            Size of the contract in the market's filed product specification, in
+            the same units as `contract_size`, as a fixed-point number with 6
+            decimal places.
         underlying_multiplier:
           type: string
           description: >-

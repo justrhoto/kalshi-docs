@@ -78,6 +78,15 @@ with the cursor.
 
 **December 10, 2026**
 
+`GET /margin/markets` and `GET /margin/markets/{ticker}` return
+`reporting_contract_size`: the size of the contract defined in the market's
+filed product specification, in the same units as `contract_size`. CFTC
+large-trader reporting counts positions in these reporting contracts, so one
+reporting contract is `reporting_contract_size` / `contract_size` contracts;
+on `KXBTCPERP`, 1 BTC is 10,000 contracts of 0.0001 BTC.
+
+**December 10, 2026**
+
 The Predictions and Perps OpenAPI specs now declare responses the API
 already returns. No behavior has changed.
 

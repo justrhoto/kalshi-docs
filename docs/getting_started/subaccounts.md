@@ -13,12 +13,6 @@ Subaccounts let a **Direct** account partition its balance and positions into
 independent buckets under one set of API credentials. Every account has a
 primary subaccount (number `0`) and may use numbered subaccounts `1`–`63`.
 
-> [!NOTE]
->
-> Subaccounts are currently an **API-only** feature — they are not yet supported in the
-> Kalshi web or mobile app. Numbered-subaccount balances and positions are managed through
-> the trade API.
-
 ## Requirements
 
 Creating a numbered subaccount with
@@ -100,8 +94,7 @@ resting order in the other subaccount.
 A restricted key cannot transfer funds between subaccounts, manage subaccounts or API keys, or
 act on RFQs and quotes belonging to a different subaccount of the same
 account. Subaccount-scoped requests match rows created through the API with
-an explicit subaccount identity; RFQs created in the web app are not
-addressable per subaccount. Endpoints outside its allowed set return
+an explicit subaccount identity. Endpoints outside its allowed set return
 `403 this API key is restricted to a single sub-account and cannot access
 this endpoint`. On FIX, restricted keys support order entry, order groups,
 market data and the maker quote lifecycle only — RFQ creation (35=R) and quote acceptance (35=UA) are

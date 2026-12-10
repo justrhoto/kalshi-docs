@@ -13,7 +13,7 @@ Binary FIX uses the [Kalshi FIX SBE v1 schema](https://docs.kalshi.com/fix/kalsh
 
 ## Connections and ports
 
-Each enabled product has a dedicated SBE market-data listener and a dedicated SBE order-entry listener. The destination selects the encoding before Logon. Contact your institutional connectivity representative for the enabled hostname and port for each product, session type and network route.
+Each enabled product has a dedicated SBE market-data listener and a dedicated SBE order-entry listener. The destination selects the encoding before Logon. For a public production session, use the hostname, port and TargetCompID for your product in the [FIX connectivity guide](https://docs.kalshi.com/fix/connectivity.md#endpoints). Your institutional connectivity representative can confirm your private route assignment.
 
 | Session | Logical target | Client sends | Gateway sends on the same socket |
 | - | - | - | - |

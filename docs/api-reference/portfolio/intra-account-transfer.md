@@ -28,7 +28,7 @@ Naming a numbered subaccount requires the Advanced API tier or above; on the Bas
 openapi: 3.0.0
 info:
   title: Kalshi Trade API Manual Endpoints
-  version: 3.39.0
+  version: 3.40.0
   description: >-
     Manually defined OpenAPI spec for endpoints being migrated to spec-first
     approach
