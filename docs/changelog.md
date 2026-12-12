@@ -29,6 +29,14 @@ the `FIX` tag.
 
 **December 17, 2026**
 
+`GET /margin/orders` and `GET /margin/orders/{order_id}` return `subaccount`
+for orders that cancel, amend and decrease can target by subaccount number,
+0 for the primary subaccount or 1-63 for a numbered subaccount. Pass it as
+the `subaccount` query parameter on those calls. It is omitted otherwise, for
+example for managed isolated, ISV and swaps orders.
+
+**December 17, 2026**
+
 * **`strike_period` on events.** `GET /events`, `GET /events/multivariate`
   and `GET /events/{event_ticker}` returned `"strike_period": ""` on events
   that do not use a period strike. The field is now omitted on those events, as
