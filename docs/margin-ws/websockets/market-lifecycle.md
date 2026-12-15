@@ -15,7 +15,10 @@ agent:
 
 # Market Lifecycle
 
-> Market deactivation and activation notifications.
+> Market deactivation, pre-open and activation notifications.
+
+The channel sends nothing when a market is finally settled. Drop a market's
+`is_deactivated` and `is_pre_open` when `corporate_actions` sends its `final_settlement`.
 
 Requirements:
 - no additional channel-level auth beyond the authenticated WebSocket connection
@@ -32,7 +35,13 @@ Requirements:
 id: market_lifecycle_v2
 title: Market Lifecycle
 description: >
-  Market deactivation and activation notifications.
+  Market deactivation, pre-open and activation notifications.
+
+
+  The channel sends nothing when a market is finally settled. Drop a market's
+
+  `is_deactivated` and `is_pre_open` when `corporate_actions` sends its
+  `final_settlement`.
 
 
   Requirements:
@@ -66,7 +75,7 @@ operations:
   - &ref_0
     id: receiveMarketLifecycleV2
     title: Market Lifecycle Event
-    description: Receive market deactivation and activation notifications
+    description: Receive market deactivation, pre-open and activation notifications
     type: send
     messages:
       - &ref_1
@@ -74,7 +83,7 @@ operations:
         contentType: application/json
         payload:
           - name: Market Lifecycle V2
-            description: Market deactivated or activated
+            description: Market deactivated, entered a pre-open session or activated
             type: object
             properties:
               - name: type
@@ -121,8 +130,38 @@ operations:
                     type: boolean
                     description: >-
                       Whether trading on the market is paused, because it is
-                      halted or outside its trading hours.
+                      halted, outside its trading hours, waiting for its first
+                      open or past its close time.
                     required: true
+                  - name: is_pre_open
+                    type: boolean
+                    description: >-
+                      Whether the market is in a pre-open session while it is
+                      halted, outside its trading hours or waiting for its first
+                      open, when non-crossing limit orders that can rest, with
+                      or without an expiration, can be placed, amended and
+                      canceled but nothing executes. `is_deactivated` is true
+                      throughout. False once the market's close time has passed.
+                    required: true
+                  - name: pre_open
+                    type: object
+                    description: >-
+                      The pre-open session the market is in. Present while
+                      `is_pre_open` is true and omitted otherwise.
+                    required: false
+                    properties:
+                      - name: start_ts_ms
+                        type: integer
+                        description: >-
+                          Unix timestamp in milliseconds for the start of the
+                          session.
+                        required: true
+                      - name: end_ts_ms
+                        type: integer
+                        description: >-
+                          Unix timestamp in milliseconds for the scheduled end
+                          of the session.
+                        required: true
               - name: sending_ts_ms
                 type: integer
                 description: >-
@@ -172,6 +211,7 @@ operations:
                 - market_ticker
                 - event_type
                 - is_deactivated
+                - is_pre_open
               properties:
                 market_ticker:
                   type: string
@@ -187,8 +227,43 @@ operations:
                   type: boolean
                   description: >-
                     Whether trading on the market is paused, because it is
-                    halted or outside its trading hours.
+                    halted, outside its trading hours, waiting for its first
+                    open or past its close time.
                   x-parser-schema-id: <anonymous-schema-73>
+                is_pre_open:
+                  type: boolean
+                  description: >-
+                    Whether the market is in a pre-open session while it is
+                    halted, outside its trading hours or waiting for its first
+                    open, when non-crossing limit orders that can rest, with or
+                    without an expiration, can be placed, amended and canceled
+                    but nothing executes. `is_deactivated` is true throughout.
+                    False once the market's close time has passed.
+                  x-parser-schema-id: <anonymous-schema-74>
+                pre_open:
+                  type: object
+                  description: >-
+                    The pre-open session the market is in. Present while
+                    `is_pre_open` is true and omitted otherwise.
+                  required:
+                    - start_ts_ms
+                    - end_ts_ms
+                  properties:
+                    start_ts_ms:
+                      type: integer
+                      format: int64
+                      description: >-
+                        Unix timestamp in milliseconds for the start of the
+                        session.
+                      x-parser-schema-id: <anonymous-schema-75>
+                    end_ts_ms:
+                      type: integer
+                      format: int64
+                      description: >-
+                        Unix timestamp in milliseconds for the scheduled end of
+                        the session.
+                      x-parser-schema-id: <anonymous-schema-76>
+                  x-parser-schema-id: marginMarketPreOpen
               x-parser-schema-id: <anonymous-schema-71>
             sending_ts_ms:
               type: integer
@@ -199,7 +274,7 @@ operations:
               x-parser-schema-id: sendingTimestampMs
           x-parser-schema-id: marginMarketLifecycleV2Payload
         title: Market Lifecycle V2
-        description: Market deactivated or activated
+        description: Market deactivated, entered a pre-open session or activated
         example: |-
           {
             "type": "market_lifecycle_v2",
@@ -209,7 +284,8 @@ operations:
             "msg": {
               "market_ticker": "KXBTCPERP",
               "event_type": "deactivated",
-              "is_deactivated": true
+              "is_deactivated": true,
+              "is_pre_open": false
             }
           }
         bindings: []
