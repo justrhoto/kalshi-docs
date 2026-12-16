@@ -110,6 +110,13 @@ components:
           description: >-
             List of subtrader IDs belonging to the clearing member that will
             comprise the group. Subtraders must not belong to another group.
+        name:
+          type: string
+          maxLength: 128
+          description: >-
+            Optional group name. Surrounding spaces are trimmed, and a non-empty
+            name must be unique among the clearing member's groups (409 on a
+            duplicate).
     CreateMarginSubtraderGroupResponse:
       type: object
       required:
