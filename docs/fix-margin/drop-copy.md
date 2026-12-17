@@ -25,7 +25,7 @@ agent:
 >
 > Historical execution-report replay through EventResendRequest (35=U1) requires allowlisting for your user account on both `KalshiNR` and `KalshiDC` sessions. Contact [institutional@kalshi.com](mailto:institutional@kalshi.com) to request access. Requests from accounts that are not allowlisted are rejected with EventResendReject (35=U3), reason `5` (NOT\_ENABLED). Allowlisting does not backfill earlier events.
 
-Execution reports are retained for 24 hours. Requests for execution reports 24 hours old or older are best effort and may be rejected. Only ExecutionReport (35=8) messages are returned. Rejects and pending orders (ExecID `"-1;-1"`) are excluded.
+Execution reports are retained for 24 hours. Requests for execution reports 24 hours old or older are best effort and may be rejected. Only ExecutionReport (35=8) messages are returned. Rejects and pending orders (ExecID `"-1;-1"`) are excluded. Fills on a spread market are excluded too: they send no execution report live, so there is none to resend.
 
 The 24-hour period includes maintenance periods. Requests for unavailable history are rejected with `EventResendReject` (35=U3), reason `3`.
 

@@ -55,6 +55,8 @@ Listener sessions receive **ExecutionReport (35=8)** messages for all order acti
 * Order cancellations
 * Order replacements
 
+Fills on a spread market are the exception. They send no execution report to any FIX session, and that includes a listener session for an order placed over REST.
+
 ## What You Cannot Do
 
 Listener sessions are strictly read-only. The following message types will be **rejected**:

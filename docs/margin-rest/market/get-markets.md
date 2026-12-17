@@ -253,7 +253,9 @@ components:
             position sizes as long_leverage_estimates.
         price:
           $ref: '#/components/schemas/FixedPointDollars'
-          description: Last trade price in dollars.
+          description: >-
+            Last trade price in dollars. Spread-leg executions do not update
+            this price.
         volume:
           $ref: '#/components/schemas/FixedPointCount'
           description: One sided total trade volume.
