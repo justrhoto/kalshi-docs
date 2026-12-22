@@ -175,7 +175,7 @@ components:
         price:
           $ref: '#/components/schemas/PriceDistributionHistorical'
           description: >-
-            Open, high, low, close (OHLC) and more data for trade YES contract
+            Open, high, low, close (OHLC), and more data for trade YES contract
             prices on the market during the candlestick period.
         volume:
           $ref: '#/components/schemas/FixedPointCount'

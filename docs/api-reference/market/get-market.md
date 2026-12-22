@@ -15,7 +15,7 @@ agent:
 
 # Get Market
 
->  Endpoint for getting data about a specific market by its ticker. A market represents a specific binary outcome within an event that users can trade on (e.g., "Will candidate X win?"). Markets have yes/no positions, current prices, volume, and settlement rules. The response is cached for a short time, so prices, sizes and `status` can lag the exchange by a few seconds; use the WebSocket API when you need current state.
+>  Endpoint for getting data about a specific market by its ticker. A market represents a specific binary outcome within an event that users can trade on (e.g., "Will candidate X win?"). Markets have yes/no positions, current prices, volume, and settlement rules. The response is cached for a short time, so prices, sizes, and `status` can lag the exchange by a few seconds; use the WebSocket API when you need current state.
 
 
 
@@ -76,7 +76,7 @@ paths:
       tags:
         - market
       summary: Get Market
-      description: ' Endpoint for getting data about a specific market by its ticker. A market represents a specific binary outcome within an event that users can trade on (e.g., "Will candidate X win?"). Markets have yes/no positions, current prices, volume, and settlement rules. The response is cached for a short time, so prices, sizes and `status` can lag the exchange by a few seconds; use the WebSocket API when you need current state.'
+      description: ' Endpoint for getting data about a specific market by its ticker. A market represents a specific binary outcome within an event that users can trade on (e.g., "Will candidate X win?"). Markets have yes/no positions, current prices, volume, and settlement rules. The response is cached for a short time, so prices, sizes, and `status` can lag the exchange by a few seconds; use the WebSocket API when you need current state.'
       operationId: GetMarket
       parameters:
         - $ref: '#/components/parameters/TickerPath'

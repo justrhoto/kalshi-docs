@@ -111,7 +111,7 @@ components:
           type: string
           description: >-
             Cron expression evaluated in US Eastern Time (e.g. "0 */8 * * *" =
-            midnight, 8AM and 4PM ET).
+            midnight, 8AM, and 4PM ET).
     Error:
       type: object
       required:

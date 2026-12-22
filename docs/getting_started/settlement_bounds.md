@@ -68,7 +68,7 @@ This uses the shutdown market. Fees are left out.
 
 In total:
 
-* A paid \$40 and got back \$47.50: \$30 at the raise, \$7.50 from the sale and \$10 at settlement.
+* A paid \$40 and got back \$47.50: \$30 at the raise, \$7.50 from the sale, and \$10 at settlement.
 * C paid \$7.50 and got back \$10.
 * B paid \$60 and got back \$50.
 

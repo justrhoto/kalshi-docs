@@ -17,7 +17,7 @@ agent:
 
 > Connect your AI assistant to Kalshi to explore prediction markets and perps, read your portfolio, and manage price alerts.
 
-Kalshi's hosted connector lets your AI assistant find prediction markets and perps, read prices, market rules and orderbooks, and open markets on Kalshi. Connect your account to read your portfolio and manage price alerts.
+Kalshi's hosted connector lets your AI assistant find prediction markets and perps, read prices, market rules, and orderbooks, and open markets on Kalshi. Connect your account to read your portfolio and manage price alerts.
 
 ## Connect your assistant
 

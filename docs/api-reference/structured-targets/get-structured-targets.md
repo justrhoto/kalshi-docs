@@ -15,7 +15,7 @@ agent:
 
 # Get Structured Targets
 
-> Endpoint for listing structured targets, with optional filters by ID, type and competition. Without `ids`, results are paginated: `page_size` sets the page size (max 2000, default 100), and the response `cursor` is passed back as `cursor` to get the next page. With `ids`, every matching target is returned in one response with no `cursor`, and `type`, `competition`, `page_size` and `cursor` are not applied.
+> Endpoint for listing structured targets, with optional filters by ID, type and competition. Without `ids`, results are paginated: `page_size` sets the page size (max 2000, default 100), and the response `cursor` is passed back as `cursor` to get the next page. With `ids`, every matching target is returned in one response with no `cursor`, and `type`, `competition`, `page_size`, and `cursor` are not applied.
 
 
 
@@ -82,7 +82,7 @@ paths:
         sets the page size (max 2000, default 100), and the response `cursor` is
         passed back as `cursor` to get the next page. With `ids`, every matching
         target is returned in one response with no `cursor`, and `type`,
-        `competition`, `page_size` and `cursor` are not applied.
+        `competition`, `page_size`, and `cursor` are not applied.
       operationId: GetStructuredTargets
       parameters:
         - name: ids

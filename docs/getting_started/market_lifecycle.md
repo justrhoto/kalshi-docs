@@ -83,7 +83,7 @@ Once settlement completes, positions are paid out. In REST, settled markets end 
 
 ## Orders after close
 
-Once `close_time` passes, all order operations, including cancellations, are rejected. A new order, or a request for an order that is still resting, is refused over REST with `409` `market_inactive`, on FIX with `MARKET_INACTIVE`. Resting orders are cancelled shortly after close, and cancellation updates are published on the usual user channels. From then on, a cancel, amend or decrease of one of those orders finds no order and is refused with `404` `not_found` instead (on FIX, `NOT_FOUND`); a batch cancel returns `200` with that error on the order's own entry.
+Once `close_time` passes, all order operations, including cancellations, are rejected. A new order, or a request for an order that is still resting, is refused over REST with `409` `market_inactive`, on FIX with `MARKET_INACTIVE`. Resting orders are cancelled shortly after close, and cancellation updates are published on the usual user channels. From then on, a cancel, amend, or decrease of one of those orders finds no order and is refused with `404` `not_found` instead (on FIX, `NOT_FOUND`); a batch cancel returns `200` with that error on the order's own entry.
 
 ## WebSocket
 

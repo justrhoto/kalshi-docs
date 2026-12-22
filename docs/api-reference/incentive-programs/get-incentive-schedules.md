@@ -141,7 +141,7 @@ components:
         source:
           type: string
           description: >-
-            The job that publishes the schedule. With the series, event and
+            The job that publishes the schedule. With the series, event, and
             type, it identifies the schedule.
         reward:
           type: integer

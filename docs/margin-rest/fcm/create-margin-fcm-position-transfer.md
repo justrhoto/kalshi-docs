@@ -42,7 +42,7 @@ Position transfers are also switched on per exchange; while they are off, reques
   with that id has been booked from `source_subtrader_id`, a later request with the same id
   from that subtrader, to any target, books nothing unless the exchange has restarted in
   between. The exchange checks the id only after it re-checks the transfer switch, trading
-  status and both accounts' current risk, so a repeat returns 409 with error code
+  status, and both accounts' current risk, so a repeat returns 409 with error code
   `transfer_already_applied` only when it passes those checks. Otherwise it gets the error
   for the check it failed, such as 400 `insufficient_balance` once the earlier transfer has
   used the error account's margin, or 409 while trading is paused.
@@ -158,7 +158,7 @@ paths:
           with that id has been booked from `source_subtrader_id`, a later request with the same id
           from that subtrader, to any target, books nothing unless the exchange has restarted in
           between. The exchange checks the id only after it re-checks the transfer switch, trading
-          status and both accounts' current risk, so a repeat returns 409 with error code
+          status, and both accounts' current risk, so a repeat returns 409 with error code
           `transfer_already_applied` only when it passes those checks. Otherwise it gets the error
           for the check it failed, such as 400 `insufficient_balance` once the earlier transfer has
           used the error account's margin, or 409 while trading is paused.

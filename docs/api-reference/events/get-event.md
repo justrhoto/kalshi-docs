@@ -101,7 +101,7 @@ paths:
           in: query
           description: >-
             Return event metadata without loading child markets. Use GET
-            /markets with event_ticker, limit and cursor for bounded market
+            /markets with event_ticker, limit, and cursor for bounded market
             pages. Cannot be combined with with_nested_markets=true.
           required: false
           schema:

@@ -15,7 +15,7 @@ agent:
 
 # Balances and Transfers
 
-> Where your cash sits across the Predictions and Perps accounts, exchange shards and subaccounts, and which API call moves it
+> Where your cash sits across the Predictions and Perps accounts, exchange shards, and subaccounts, and which API call moves it
 
 You have one login and a separate account on each exchange: a Predictions
 account and, once [margin is enabled](https://docs.kalshi.com/margin.md), a Perps account. Inside each
@@ -28,7 +28,7 @@ members or self-clearing members.
 
 | | Values | Applies to |
 | - | - | - |
-| **Account** | Predictions (`event_contract`) and Perps (`margined`) | Two separate accounts, each with its own cash, positions and subaccounts. |
+| **Account** | Predictions (`event_contract`) and Perps (`margined`) | Two separate accounts, each with its own cash, positions, and subaccounts. |
 | **Exchange shard** | `exchange_index` | The Predictions account only. See [Exchange Sharding](https://docs.kalshi.com/getting_started/exchange_sharding.md). |
 | **Subaccount** | Primary (`0`) and numbered subaccounts `1`–`63` | Each account, separately. See [Subaccounts](https://docs.kalshi.com/getting_started/subaccounts.md). |
 
@@ -51,7 +51,7 @@ the amount when sent as centicents.
 A transfer between the two accounts moves cash between their primary
 subaccounts. Transfers out of the Perps account can be refused around
 settlement and funding: see
-[Transfers around settlement, funding and corporate actions](https://docs.kalshi.com/margin.md#transfers-around-settlement-funding-and-corporate-actions).
+[Transfers around settlement, funding, and corporate actions](https://docs.kalshi.com/margin.md#transfers-around-settlement-funding-and-corporate-actions).
 
 An order sent through the API is not funded from your other balances: its
 subaccount must already hold enough on the market's shard, or the order is

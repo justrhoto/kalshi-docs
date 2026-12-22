@@ -95,8 +95,8 @@ paths:
         - name: status
           in: query
           description: >-
-            Filter block trade proposals by status: pending, executed, cancelled
-            or rejected
+            Filter block trade proposals by status: pending, executed,
+            cancelled, or rejected
           schema:
             type: string
       responses:

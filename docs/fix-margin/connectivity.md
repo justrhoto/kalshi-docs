@@ -17,7 +17,7 @@ agent:
 
 > Endpoints, transport configuration, and rate limits for the Kalshi Margin FIX API
 
-For binary Margin market data and nonpersistent order entry, request the assigned SBE ports and keep the assigned hostname as the TLS server name. [Binary FIX sessions, ports and signed Logon](https://docs.kalshi.com/fix/binary-data.md)
+For binary Margin market data and nonpersistent order entry, request the assigned SBE ports and keep the assigned hostname as the TLS server name. [Binary FIX sessions, ports, and signed Logon](https://docs.kalshi.com/fix/binary-data.md)
 
 ## Endpoints
 

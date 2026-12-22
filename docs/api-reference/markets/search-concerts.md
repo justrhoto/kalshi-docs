@@ -264,7 +264,7 @@ components:
           of the scheduled start, is not a postponement, even when it falls
           on the next calendar day (11:30 PM moved to 12:30 AM). A
           cancellation alone doesn't count: a show that is canceled and not
-          postponed resolves to No, and one that is canceled, reinstated and
+          postponed resolves to No, and one that is canceled, reinstated, and
           then postponed was postponed.
         - `cancelled`: Yes when the show is canceled, including after a
           postponement.

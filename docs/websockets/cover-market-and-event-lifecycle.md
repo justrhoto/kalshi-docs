@@ -15,7 +15,7 @@ agent:
 
 # Cover Market & Event Lifecycle
 
-> Cover market state changes and event creation notifications. Cover markets, such as the weather and concert cover markets, are created when a user requests them, and their tickers start with `KXRFQ`. `market_lifecycle_v2` leaves them out. A `created` message carries the market's schedule, exchange index and price level structure but no `additional_metadata`; read the market's title, rules and strike from `GET /markets/{ticker}`.
+> Cover market state changes and event creation notifications. Cover markets, such as the weather and concert cover markets, are created when a user requests them, and their tickers start with `KXRFQ`. `market_lifecycle_v2` leaves them out. A `created` message carries the market's schedule, exchange index, and price level structure but no `additional_metadata`; read the market's title, rules, and strike from `GET /markets/{ticker}`.
 
 **Requirements:**
 - No additional channel-level authentication beyond the authenticated WebSocket connection
@@ -39,8 +39,8 @@ description: >
   such as the weather and concert cover markets, are created when a user
   requests them, and their tickers start with `KXRFQ`. `market_lifecycle_v2`
   leaves them out. A `created` message carries the market's schedule, exchange
-  index and price level structure but no `additional_metadata`; read the
-  market's title, rules and strike from `GET /markets/{ticker}`.
+  index, and price level structure but no `additional_metadata`; read the
+  market's title, rules, and strike from `GET /markets/{ticker}`.
 
 
   **Requirements:**
