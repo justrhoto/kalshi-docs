@@ -61,7 +61,7 @@ prefixes `target_subtrader_id`. Contact Kalshi to enable it; until then, request
 openapi: 3.0.0
 info:
   title: Kalshi Trade API Manual Endpoints
-  version: 3.41.0
+  version: 3.42.0
   description: >-
     Manually defined OpenAPI spec for endpoints being migrated to spec-first
     approach

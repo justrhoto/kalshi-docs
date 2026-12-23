@@ -33,6 +33,8 @@ The 24-hour period includes maintenance periods. Requests for unavailable histor
 >
 > Resent messages have new FIX sequence numbers, different from their original numbers on the trading session. Use ExecID to reconcile.
 
+For perpetual orders with `21007=Y`, replay omits the separate cancel report. Suppose two of three contracts fill in separate trades. Both fills show `OrderQty=3`. `LeavesQty` goes from 1 to 0 if the third contract is canceled immediately, or from 2 to 1 if it rests.
+
 ## EventResendRequest (35=U1)
 
 Request execution reports within a specified ExecID range.

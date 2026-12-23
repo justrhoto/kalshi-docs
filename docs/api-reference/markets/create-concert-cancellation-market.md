@@ -69,7 +69,7 @@ Errors carry the specific reason in `details`:
 openapi: 3.0.0
 info:
   title: Kalshi Trade API Manual Endpoints
-  version: 3.41.0
+  version: 3.42.0
   description: >-
     Manually defined OpenAPI spec for endpoints being migrated to spec-first
     approach

@@ -177,7 +177,9 @@ components:
           description: The order ID that generated this fill
         is_taker:
           type: boolean
-          description: Whether the user was the taker in this fill
+          description: >-
+            Whether the user was the taker in this fill. True for every fill
+            from an opening auction.
         side:
           $ref: '#/components/schemas/BookSide'
         count:

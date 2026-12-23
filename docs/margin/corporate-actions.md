@@ -46,8 +46,6 @@ Cash adjustments without a halt leave trading open. Terminated contracts do not 
 
 The Simple Description column describes each action in general terms, as it applies to holders of the underlying stock. What the exchange does to the perp is in the other columns.
 
-The ordinary dividend row below describes the [Chapter 14 amendment](https://kalshi-public-docs.s3.amazonaws.com/regulatory/notices/KalshiEX_40.6_Ordinary_Dividends_Amendment_2026-12-08.pdf) scheduled to take effect on December 22, 2026. Under the prior rules, ordinary dividends were reflected indirectly through funding.
-
 | Corporate Action | Simple Description | Perp Price / Daily Settlement Price (DSP) Change | Number of Perp Contracts After the Corp Action | Cash / Funding Treatment | Timing of Corp Adjustment | Effect on Market Version |
 | - | - | - | - | - | - | - |
 | Ordinary cash dividend | Company pays its usual cash dividend | DSP falls by the dividend per share | Unchanged | Explicit cash payment based on the number of shares the position represents. The funding rate formula is unchanged. | Daily settlement on the last trading day before the ex-date. No trading halt or order cancellation is required. | Unchanged |

@@ -23,12 +23,14 @@ The **Perps API** is how you trade Kalshi's perpetual futures. **"Perps", "margi
 
 ### REST API
 
-| Environment | Base URL |
-| - | - |
-| Demo | `https://external-api.demo.kalshi.co/trade-api/v2/margin/` |
-| Production | `https://external-api.kalshi.com/trade-api/v2/margin/` (rolling out member by member) |
+Use the read host for all perps GETs, including positions and balances. Production access to perps continues to roll out member by member.
 
-Use the `external-api` hosts for perps REST. WebSocket and FIX use the separate perps hosts listed below.
+| Environment | GET | POST, PUT, DELETE |
+| - | - | - |
+| Demo | `https://external-api-read.demo.kalshi.co/trade-api/v2/margin/` | `https://external-api.demo.kalshi.co/trade-api/v2/margin/` |
+| Production | `https://external-api-read.kalshi.com/trade-api/v2/margin/` | `https://external-api.kalshi.com/trade-api/v2/margin/` |
+
+See [REST host migration](https://docs.kalshi.com/getting_started/api_environments.md#rest-api). WebSocket and FIX use the separate perps hosts below.
 
 ### WebSocket API
 
@@ -98,7 +100,7 @@ The Perps API mirrors the event contract API (same auth, pagination, error forma
 
 **Same channels:** `orderbook_delta`, `ticker`, `trade`, `fill`, `user_orders`, `order_group_updates`, `market_lifecycle_v2` (market deactivation, pre-open, and activation only)
 
-**Margin-only channels:** `corporate_actions` (corporate action notices for single-stock perps; no snapshot on subscribe) and `exchange_status` (exchange-wide trading pauses and resumes; no snapshot on subscribe)
+**Margin-only channels:** `corporate_actions` (corporate action notices for single-stock perps; no snapshot on subscribe), `exchange_status` (exchange-wide trading pauses and resumes; no snapshot on subscribe), and `auction` (indicative opening price and opening auction result; no snapshot on subscribe)
 
 **Not available on margin:** `market_positions`, `multivariate_market_lifecycle`, `cover_market_lifecycle`, `multivariate`, `communications`
 

@@ -19,6 +19,13 @@ agent:
 
 Kalshi publishes Python and TypeScript SDKs to help you get started quickly.
 
+Allow HTTPS access to both the read and trading hosts. In SDK versions
+3.41.0 and earlier, configure two clients. Use the read client for every
+GET, including private account reads, and the trading client for writes.
+The single-client examples require a future SDK release with automatic
+GET routing. See
+[REST endpoints and examples](https://docs.kalshi.com/getting_started/api_environments.md#rest-api).
+
 > [!WARNING]
 >
 > SDKs are updated periodically and may lag the API. Active traders should treat the REST [OpenAPI specification](https://docs.kalshi.com/openapi.yaml) and WebSocket [AsyncAPI specification](https://docs.kalshi.com/asyncapi.yaml) as the source of truth. For production, we recommend generating your own client from those specs — or integrating directly — for full control over your implementation.

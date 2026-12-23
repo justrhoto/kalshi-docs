@@ -47,7 +47,7 @@ def get_all_markets(series_ticker):
     """Fetch all markets for a series, handling pagination"""
     all_markets = []
     cursor = None
-    base_url = "https://external-api.kalshi.com/trade-api/v2/markets"
+    base_url = "https://external-api-read.kalshi.com/trade-api/v2/markets"
 
     while True:
         # Build URL with cursor if we have one
@@ -79,7 +79,7 @@ print(f"Total markets found: {len(markets)}")
 async function getAllMarkets(seriesTicker) {
   const allMarkets = [];
   let cursor = null;
-  const baseUrl = 'https://external-api.kalshi.com/trade-api/v2/markets';
+  const baseUrl = 'https://external-api-read.kalshi.com/trade-api/v2/markets';
 
   while (true) {
     // Build URL with cursor if we have one
@@ -153,7 +153,7 @@ If you only need recent items, you can limit results without pagination:
 
 ```python theme={null}
 # Get just the 10 most recently created open markets
-url = "https://external-api.kalshi.com/trade-api/v2/markets?limit=10&status=open"
+url = "https://external-api-read.kalshi.com/trade-api/v2/markets?limit=10&status=open"
 ```
 
 ### Filtering While Paginating

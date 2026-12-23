@@ -53,7 +53,7 @@ A show can have one market per cover. Not every cover is offered everywhere, and
 Availability lists the metros whose concerts you can browse, with the number of upcoming shows in each:
 
 ```bash theme={null}
-curl "https://external-api.demo.kalshi.co/trade-api/v2/concert_cancellation_markets/availability"
+curl "https://external-api-read.demo.kalshi.co/trade-api/v2/concert_cancellation_markets/availability"
 ```
 
 ```json theme={null}
@@ -72,7 +72,7 @@ Pass `date_from` and `date_to` (YYYY-MM-DD, both inclusive) to count only the sh
 List a metro's concerts, soonest first, 50 to a page:
 
 ```bash theme={null}
-curl "https://external-api.demo.kalshi.co/trade-api/v2/concert_cancellation_markets/concerts?metro_id=jambase:1&date_from=<YYYY-MM-DD>&date_to=<YYYY-MM-DD>" \
+curl "https://external-api-read.demo.kalshi.co/trade-api/v2/concert_cancellation_markets/concerts?metro_id=jambase:1&date_from=<YYYY-MM-DD>&date_to=<YYYY-MM-DD>" \
   -H "KALSHI-ACCESS-KEY: $KEY_ID" \
   -H "KALSHI-ACCESS-SIGNATURE: $SIGNATURE" \
   -H "KALSHI-ACCESS-TIMESTAMP: $TIMESTAMP"

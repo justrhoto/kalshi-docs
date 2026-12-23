@@ -163,6 +163,7 @@ components:
         - created_time
         - taker_side
         - is_block_trade
+        - is_auction_trade
       properties:
         trade_id:
           type: string
@@ -189,6 +190,12 @@ components:
             True if this trade was matched off-book as a block trade (e.g. via
             RFQ / negotiated block proposal); false for trades that filled on
             the standard order book.
+        is_auction_trade:
+          type: boolean
+          description: >-
+            True if this trade came from a market's opening auction. Every trade
+            of one auction has the same price, and its `taker_side` is always
+            `bid` and names no aggressor.
     ErrorResponse:
       type: object
       properties:

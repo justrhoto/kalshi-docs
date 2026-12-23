@@ -17,6 +17,8 @@ agent:
 
 > Private fill notifications for the authenticated user on the margin exchange. `side` is `bid` when you bought and `ask` when you sold.
 
+In an opening auction, your order gets one `fill` per opposing order it trades against. Both sides share a `trade_id` and have `is_taker` set to true.
+
 Requirements:
 - authenticated connection
 - market specification optional via `market_ticker` or `market_tickers`
@@ -35,6 +37,10 @@ title: User Fills
 description: >
   Private fill notifications for the authenticated user on the margin exchange.
   `side` is `bid` when you bought and `ask` when you sold.
+
+
+  In an opening auction, your order gets one `fill` per opposing order it trades
+  against. Both sides share a `trade_id` and have `is_taker` set to true.
 
 
   Requirements:
@@ -178,7 +184,7 @@ operations:
             type:
               type: string
               const: fill
-              x-parser-schema-id: <anonymous-schema-107>
+              x-parser-schema-id: <anonymous-schema-117>
             sid:
               type: integer
               description: >-
@@ -204,21 +210,21 @@ operations:
                 trade_id:
                   type: string
                   format: uuid
-                  x-parser-schema-id: <anonymous-schema-109>
+                  x-parser-schema-id: <anonymous-schema-119>
                 order_id:
                   type: string
                   format: uuid
-                  x-parser-schema-id: <anonymous-schema-110>
+                  x-parser-schema-id: <anonymous-schema-120>
                 client_order_id:
                   type: string
-                  x-parser-schema-id: <anonymous-schema-111>
+                  x-parser-schema-id: <anonymous-schema-121>
                 market_ticker:
                   type: string
                   description: Unique market identifier
                   x-parser-schema-id: marketTicker
                 is_taker:
                   type: boolean
-                  x-parser-schema-id: <anonymous-schema-112>
+                  x-parser-schema-id: <anonymous-schema-122>
                 side:
                   type: string
                   enum:
@@ -229,29 +235,29 @@ operations:
                   type: integer
                   format: int64
                   description: Unix timestamp in milliseconds.
-                  x-parser-schema-id: <anonymous-schema-113>
+                  x-parser-schema-id: <anonymous-schema-123>
                 price:
                   type: string
                   x-rust-type: common::types::Price
                   x-rust-serialize-with: ws::dto::serde_money::serialize_price_dollars
-                  x-parser-schema-id: <anonymous-schema-114>
+                  x-parser-schema-id: <anonymous-schema-124>
                 count:
                   type: string
                   x-rust-type: common::types::Amount
                   x-rust-serialize-with: ws::dto::serde_money::serialize_amount_fixed_point_count
-                  x-parser-schema-id: <anonymous-schema-115>
+                  x-parser-schema-id: <anonymous-schema-125>
                 fee_cost:
                   type: string
                   x-rust-type: crate::wire::CenticentDollars
-                  x-parser-schema-id: <anonymous-schema-116>
+                  x-parser-schema-id: <anonymous-schema-126>
                 post_position:
                   type: string
                   x-rust-type: i64
                   x-rust-serialize-with: ws::dto::serde_money::serialize_centicount_fixed_point_count
-                  x-parser-schema-id: <anonymous-schema-117>
+                  x-parser-schema-id: <anonymous-schema-127>
                 subaccount:
                   type: integer
-                  x-parser-schema-id: <anonymous-schema-118>
+                  x-parser-schema-id: <anonymous-schema-128>
                 subaccount_type:
                   type: string
                   enum:
@@ -274,8 +280,8 @@ operations:
                     `system` for liquidations, margin exit or trailing-stop
                     triggers, and auto-rebalance orders. `user` for every other
                     order.
-                  x-parser-schema-id: <anonymous-schema-119>
-              x-parser-schema-id: <anonymous-schema-108>
+                  x-parser-schema-id: <anonymous-schema-129>
+              x-parser-schema-id: <anonymous-schema-118>
             sending_ts_ms:
               type: integer
               format: int64
