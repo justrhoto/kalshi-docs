@@ -111,6 +111,7 @@ components:
         - Metals
         - Indices
         - Energy
+        - FX
       description: Asset class of the margin markets covered by this entry.
     GetMaintenanceMarginMetadataResponse:
       type: object
@@ -149,7 +150,8 @@ components:
           type: array
           description: >-
             Partition of the asset class's active markets; positions within a
-            subgroup are margined together.
+            subgroup are margined together. For Equities, calculate funding
+            separately per market and sum it, even within a subgroup.
           items:
             type: array
             items:

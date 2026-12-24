@@ -568,6 +568,7 @@ components:
         - Metals
         - Indices
         - Energy
+        - FX
       description: Asset class of the margin markets covered by this entry.
   responses:
     BadRequestError:

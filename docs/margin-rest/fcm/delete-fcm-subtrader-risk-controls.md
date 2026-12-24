@@ -97,6 +97,9 @@ paths:
               - Crypto
               - Equities
               - Metals
+              - Indices
+              - Energy
+              - FX
       responses:
         '200':
           description: Risk controls deleted successfully

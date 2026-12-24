@@ -151,6 +151,7 @@ components:
         exchange_index:
           allOf:
             - $ref: '#/components/schemas/ExchangeIndex'
+          deprecated: true
           description: >-
             Deprecated: has no effect on Perps order groups. This field will be
             removed.

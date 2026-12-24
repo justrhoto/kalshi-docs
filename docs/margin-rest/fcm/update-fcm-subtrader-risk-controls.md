@@ -122,6 +122,9 @@ components:
             - Crypto
             - Equities
             - Metals
+            - Indices
+            - Energy
+            - FX
         im_cap:
           allOf:
             - $ref: '#/components/schemas/FixedPointDollars'

@@ -144,6 +144,9 @@ paths:
               - Crypto
               - Equities
               - Metals
+              - Indices
+              - Energy
+              - FX
       responses:
         '200':
           description: Risk controls retrieved successfully
@@ -216,6 +219,9 @@ components:
             - Crypto
             - Equities
             - Metals
+            - Indices
+            - Energy
+            - FX
         im_cap:
           allOf:
             - $ref: '#/components/schemas/FixedPointDollars'

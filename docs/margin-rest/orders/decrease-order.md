@@ -125,6 +125,10 @@ components:
     DecreaseMarginOrderRequest:
       type: object
       properties:
+        instrument_type:
+          allOf:
+            - $ref: '#/components/schemas/InstrumentType'
+          x-go-type-skip-optional-pointer: true
         reduce_by:
           $ref: '#/components/schemas/FixedPointCount'
           nullable: true
@@ -150,6 +154,18 @@ components:
         remaining_count:
           $ref: '#/components/schemas/FixedPointCount'
           description: Number of contracts remaining after the decrease.
+    InstrumentType:
+      type: string
+      enum:
+        - future
+        - swap
+      x-enum-varnames:
+        - InstrumentTypeFuture
+        - InstrumentTypeSwap
+      description: >-
+        Product of the market, `future` (default) for perpetual futures or
+        `swap` for margin event contracts. Requests for margin event contracts
+        must set it.
     FixedPointCount:
       type: string
       description: >-

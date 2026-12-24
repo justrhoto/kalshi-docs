@@ -71,6 +71,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/OrderIdPath'
         - $ref: '#/components/parameters/SubaccountQueryDefaultPrimary'
+        - $ref: '#/components/parameters/InstrumentTypeQuery'
       responses:
         '200':
           description: Order cancelled successfully
@@ -114,6 +115,16 @@ components:
       schema:
         type: integer
         minimum: 0
+    InstrumentTypeQuery:
+      name: instrument_type
+      in: query
+      required: false
+      description: >-
+        Product of the order or of the order group's orders, `future` (default)
+        or `swap`. Send the same value on every request for that order or group.
+      schema:
+        $ref: '#/components/schemas/InstrumentType'
+      x-go-type-skip-optional-pointer: true
   schemas:
     CancelMarginOrderResponse:
       type: object
@@ -130,6 +141,18 @@ components:
           description: >-
             Number of contracts that were canceled (i.e. the remaining count at
             time of cancellation).
+    InstrumentType:
+      type: string
+      enum:
+        - future
+        - swap
+      x-enum-varnames:
+        - InstrumentTypeFuture
+        - InstrumentTypeSwap
+      description: >-
+        Product of the market, `future` (default) for perpetual futures or
+        `swap` for margin event contracts. Requests for margin event contracts
+        must set it.
     FixedPointCount:
       type: string
       description: >-
