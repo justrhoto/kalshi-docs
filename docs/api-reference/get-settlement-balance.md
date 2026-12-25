@@ -15,7 +15,7 @@ agent:
 
 # Get Settlement Balance
 
-> Settlement buffer balance for the authenticated clearing member.
+> Available and locked settlement balances for the authenticated clearing member, reported separately for futures and swaps.
 
 
 
@@ -65,7 +65,9 @@ paths:
   /margin/settlement_balance:
     get:
       summary: Get Settlement Balance
-      description: Settlement buffer balance for the authenticated clearing member.
+      description: >-
+        Available and locked settlement balances for the authenticated clearing
+        member, reported separately for futures and swaps.
       operationId: GetSettlementBalance
       responses:
         '200':
@@ -88,27 +90,45 @@ components:
         - user_id
         - balance_available_centicents
         - balance_available_fp
+        - locked_balance_centicents
+        - locked_balance_fp
+        - swaps_balance_available_centicents
+        - swaps_balance_available_fp
+        - swaps_locked_balance_centicents
+        - swaps_locked_balance_fp
       properties:
         user_id:
           type: string
         balance_available_centicents:
           type: integer
           format: int64
-          description: Settlement buffer balance.
+          description: Available futures settlement balance in centicents.
         balance_available_fp:
           type: string
           description: >-
-            balance_available_centicents as a fixed-point dollar string with 6
-            decimal places.
+            Available futures settlement balance in dollars with 6 decimal
+            places.
         locked_balance_centicents:
           type: integer
           format: int64
-          description: Locked settlement balance (e.g. pending withdrawals).
+          description: Locked futures settlement balance in centicents.
         locked_balance_fp:
           type: string
-          description: >-
-            locked_balance_centicents as a fixed-point dollar string with 6
-            decimal places.
+          description: Locked futures settlement balance in dollars with 6 decimal places.
+        swaps_balance_available_centicents:
+          type: integer
+          format: int64
+          description: Available swaps settlement balance in centicents.
+        swaps_balance_available_fp:
+          type: string
+          description: Available swaps settlement balance in dollars with 6 decimal places.
+        swaps_locked_balance_centicents:
+          type: integer
+          format: int64
+          description: Locked swaps settlement balance in centicents.
+        swaps_locked_balance_fp:
+          type: string
+          description: Locked swaps settlement balance in dollars with 6 decimal places.
     Error:
       type: object
       required:
