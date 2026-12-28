@@ -31,9 +31,17 @@ info:
     approach
 servers:
   - url: https://external-api.kalshi.com/trade-api/v2
-    description: Production perps REST API server
+    description: >-
+      Production trading (POST, PUT, DELETE). For GET, use
+      https://external-api-read.kalshi.com/trade-api/v2
   - url: https://external-api.demo.kalshi.co/trade-api/v2
-    description: Demo perps REST API server
+    description: >-
+      Demo trading (POST, PUT, DELETE). For GET, use
+      https://external-api-read.demo.kalshi.co/trade-api/v2
+  - url: https://api.elections.kalshi.com/trade-api/v2
+    description: Production reads and writes
+  - url: https://demo-api.kalshi.co/trade-api/v2
+    description: Demo reads and writes
 security: []
 tags:
   - name: account
@@ -91,6 +99,15 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ExchangeStatus'
+      servers:
+        - url: https://external-api-read.kalshi.com/trade-api/v2
+          description: Production reads
+        - url: https://api.elections.kalshi.com/trade-api/v2
+          description: Production reads and writes
+        - url: https://external-api-read.demo.kalshi.co/trade-api/v2
+          description: Demo reads
+        - url: https://demo-api.kalshi.co/trade-api/v2
+          description: Demo reads and writes
 components:
   schemas:
     ExchangeStatus:
