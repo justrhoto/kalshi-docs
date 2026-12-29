@@ -15,7 +15,7 @@ agent:
 
 # Get Margin Corporate Actions
 
-> Returns scheduled notices and notices updated in the last seven days for margin markets.
+> Returns scheduled notices and notices updated in the last 30 days for margin markets.
 Notices are sorted by ex-date ascending (earliest first), with notices without an ex-date last.
 Ties are ordered by updated_ts ascending, then id ascending.
 Covers cash dividends, special dividends, cash spin-offs, stock splits, final settlements, and ticker changes.
@@ -83,7 +83,7 @@ paths:
         - corporate-actions
       summary: Get Margin Corporate Actions
       description: >
-        Returns scheduled notices and notices updated in the last seven days for
+        Returns scheduled notices and notices updated in the last 30 days for
         margin markets.
 
         Notices are sorted by ex-date ascending (earliest first), with notices
@@ -246,6 +246,9 @@ components:
       description: >-
         Terms for cash_dividend, special_dividend, or spin_off. Omitted for
         other types and cancelled notices.
+      required:
+        - adjust_mark_price
+        - halts_trading
       properties:
         cash_per_share:
           $ref: '#/components/schemas/FixedPointDollars'
@@ -259,10 +262,32 @@ components:
           type: string
           format: date
           description: Corporate action ex-date, where available.
+        adjust_mark_price:
+          type: boolean
+          description: >-
+            Whether the approved cash action calls for a settlement mark price
+            adjustment.
+        halts_trading:
+          type: boolean
+          description: Whether the cash action halts trading.
+        halt_time:
+          type: string
+          format: date-time
+          description: >-
+            Scheduled trading halt at execution_time. Omitted when trading
+            continues.
+        reopen_time:
+          type: string
+          format: date-time
+          description: >-
+            Scheduled reopening after the halt, when available. Trading may
+            resume later.
     MarginCorporateActionSplitTerms:
       type: object
       nullable: true
       description: Terms for stock_split. Omitted for other types and cancelled notices.
+      required:
+        - halts_trading
       properties:
         ratio_old:
           type: string
@@ -274,6 +299,19 @@ components:
           type: string
           format: date
           description: Corporate action ex-date, where available.
+        halts_trading:
+          type: boolean
+          description: Always true for stock splits.
+        halt_time:
+          type: string
+          format: date-time
+          description: Scheduled trading halt at execution_time.
+        reopen_time:
+          type: string
+          format: date-time
+          description: >-
+            Scheduled reopening after the halt, when available. Trading may
+            resume later.
     MarginCorporateActionFinalSettlementTerms:
       type: object
       nullable: true

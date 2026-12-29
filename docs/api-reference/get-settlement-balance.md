@@ -96,7 +96,10 @@ components:
         - swaps_balance_available_fp
         - swaps_locked_balance_centicents
         - swaps_locked_balance_fp
+        - collateral_balances
       properties:
+        collateral_balances:
+          $ref: '#/components/schemas/SettlementCollateralBalances'
         user_id:
           type: string
         balance_available_centicents:
@@ -129,6 +132,24 @@ components:
         swaps_locked_balance_fp:
           type: string
           description: Locked swaps settlement balance in dollars with 6 decimal places.
+    SettlementCollateralBalances:
+      type: object
+      description: >-
+        Futures collateral by instrument ID, including USD. Quantities are in
+        native units with 6 decimal places, before valuation or haircuts.
+        Instruments with zero available and locked balances are omitted. The USD
+        entry includes the futures cash shown in the top-level fields. Count it
+        only once.
+      additionalProperties:
+        type: object
+        required:
+          - balance_available_fp
+          - locked_balance_fp
+        properties:
+          balance_available_fp:
+            type: string
+          locked_balance_fp:
+            type: string
     Error:
       type: object
       required:
