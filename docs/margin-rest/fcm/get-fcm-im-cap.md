@@ -91,6 +91,8 @@ paths:
 
         that has no account on the margined exchange gets 404.
       operationId: GetFCMIMCap
+      parameters:
+        - $ref: '#/components/parameters/MarginAccountInstrument'
       responses:
         '200':
           description: Initial margin cap retrieved successfully
@@ -122,6 +124,15 @@ paths:
         - url: https://demo-api.kalshi.co/trade-api/v2
           description: Demo reads and writes
 components:
+  parameters:
+    MarginAccountInstrument:
+      name: instrument_type
+      in: query
+      required: false
+      description: Select the futures account (default) or the swaps account.
+      schema:
+        $ref: '#/components/schemas/InstrumentType'
+      x-go-type-skip-optional-pointer: true
   schemas:
     GetFCMIMCapResponse:
       type: object
@@ -144,6 +155,18 @@ components:
             unavailable; while a cap is set, orders that add risk are then
             rejected.
           example: '1312.4500'
+    InstrumentType:
+      type: string
+      enum:
+        - future
+        - swap
+      x-enum-varnames:
+        - InstrumentTypeFuture
+        - InstrumentTypeSwap
+      description: >-
+        Product of the market, `future` (default) for perpetual futures or
+        `swap` for margin event contracts. Requests for margin event contracts
+        must set it.
     FixedPointDollars:
       type: string
       description: >-

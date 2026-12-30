@@ -92,6 +92,8 @@ paths:
         The per-market limit map omits finalized markets and includes
         temporarily inactive markets with a limit.
       operationId: GetMarginNotionalRiskLimit
+      parameters:
+        - $ref: '#/components/parameters/MarginAccountInstrument'
       responses:
         '200':
           description: Notional risk limit retrieved successfully
@@ -119,6 +121,15 @@ paths:
         - url: https://demo-api.kalshi.co/trade-api/v2
           description: Demo reads and writes
 components:
+  parameters:
+    MarginAccountInstrument:
+      name: instrument_type
+      in: query
+      required: false
+      description: Select the futures account (default) or the swaps account.
+      schema:
+        $ref: '#/components/schemas/InstrumentType'
+      x-go-type-skip-optional-pointer: true
   schemas:
     NotionalRiskLimitResponse:
       type: object
@@ -191,6 +202,18 @@ components:
             and the member-set limit, or whichever one is set. Absent when
             neither is set.
           example: '5000.0000'
+    InstrumentType:
+      type: string
+      enum:
+        - future
+        - swap
+      x-enum-varnames:
+        - InstrumentTypeFuture
+        - InstrumentTypeSwap
+      description: >-
+        Product of the market, `future` (default) for perpetual futures or
+        `swap` for margin event contracts. Requests for margin event contracts
+        must set it.
     FixedPointDollars:
       type: string
       description: >-
