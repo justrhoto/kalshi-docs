@@ -147,6 +147,7 @@ components:
         - business_transaction_id
         - created_ts
         - collateral_balance_deltas
+        - swaps_collateral_balance_deltas
       properties:
         collateral_balance_deltas:
           type: object
@@ -155,6 +156,23 @@ components:
             decimal places. For futures USD entries, the USD deltas match the
             top-level cash deltas. Count them only once. Non-USD entries have
             zero top-level cash deltas. Swaps return an empty map.
+          additionalProperties:
+            type: object
+            required:
+              - balance_delta_fp
+              - locked_balance_delta_fp
+            properties:
+              balance_delta_fp:
+                type: string
+              locked_balance_delta_fp:
+                type: string
+        swaps_collateral_balance_deltas:
+          type: object
+          description: >-
+            Swaps collateral changes by instrument ID in native units with 6
+            decimal places. For swaps USD entries, the USD deltas match the
+            top-level cash deltas. Count them only once. Non-USD entries have
+            zero top-level cash deltas. Futures return an empty map.
           additionalProperties:
             type: object
             required:

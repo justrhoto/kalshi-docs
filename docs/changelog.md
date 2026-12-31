@@ -27,6 +27,12 @@ surface (`REST`, `WebSocket`, `FIX`) or exchange (`Predictions`, `Margin`).
 FIX API changes, previously tracked on a separate page, now live here under
 the `FIX` tag.
 
+**January 7, 2027**
+
+Eligible self-clearing members can use `POST /portfolio/intra_exchange_instance_transfer`
+to move funds between Predictions shard 0 and their USD futures settlement balance.
+Use the primary account on both sides. Set `amount` in centicents, in multiples of 100.
+
 **December 31, 2026**
 
 Removed an enum value from `MarginCorporateAction.status` that production
